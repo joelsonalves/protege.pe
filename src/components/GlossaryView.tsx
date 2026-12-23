@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
+import { OFFICIAL_SOURCES } from '../data/sources';
 import { GlossaryEntry } from '../types/game';
 
 interface GlossaryViewProps {
@@ -48,10 +49,10 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
 
       <div className="section-header">
         <div>
-          <h1 className="section-title">Guia de Bolso — LGPD, LAI, Segurança e Pernambuco</h1>
+          <h1 className="section-title">Guia de Bolso e Fontes Consultadas</h1>
           <p className="section-subtitle">
-            Sempre desbloqueado para consulta rápida. Quando você escolhe uma opção de risco em uma
-            missão, o tema aparece destacado em <strong>Pontos de Atenção</strong> para revisão.
+            Explicações em <strong>linguagem simples</strong> sobre LGPD, LAI, segurança digital e
+            órgãos de Pernambuco — sempre abertas para consulta rápida.
           </p>
         </div>
       </div>
@@ -60,7 +61,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
         <input
           type="search"
           className="search-input"
-          placeholder="Pesquisar termo, artigo ou órgão (ex.: tarjamento, UPA, SEI-PE, 20 dias)..."
+          placeholder="Buscar por palavra simples (ex.: tarjamento, golpe, UPA, 20 dias, CPF)..."
           aria-label="Pesquisar no Guia de Bolso"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -106,36 +107,36 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
             >
               <div className="mission-meta">
                 <span className="tag tag-region">{entry.category}</span>
-                {isAttention && <span className="tag tag-perfect">⚠️ Ponto de Atenção</span>}
+                {isAttention && <span className="tag tag-perfect">⚠️ Revisar</span>}
               </div>
-              <h2 style={{ fontSize: '1.05rem', margin: '0.35rem 0', color: 'var(--pe-blue-dark)' }}>
+              <h2 style={{ fontSize: '1.08rem', margin: '0.35rem 0', color: 'var(--pe-blue-dark)' }}>
                 {entry.term}
               </h2>
-              <p style={{ margin: '0 0 0.65rem', fontSize: '0.92rem' }}>{entry.shortDefinition}</p>
+              <p style={{ margin: '0 0 0.65rem', fontSize: '0.94rem' }}>{entry.shortDefinition}</p>
               <p
                 style={{
                   margin: '0 0 0.65rem',
-                  fontSize: '0.88rem',
-                  background: 'var(--bg-page)',
-                  padding: '0.6rem 0.75rem',
+                  fontSize: '0.89rem',
+                  background: 'var(--pe-blue-light)',
+                  padding: '0.65rem 0.8rem',
                   borderRadius: 'var(--radius-sm)',
                 }}
               >
-                <strong>Na prática:</strong> {entry.practicalTip}
+                <strong>💡 No dia a dia:</strong> {entry.practicalTip}
               </p>
               {entry.legalReference && (
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  📚 {entry.legalReference}
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                  📚 Base legal: {entry.legalReference}
                 </div>
               )}
               {isAttention && (
-                <div style={{ marginTop: '0.65rem' }}>
+                <div style={{ marginTop: '0.7rem' }}>
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
                     onClick={() => onDismissAttention(entry.id)}
                   >
-                    ✓ Marcar como revisado
+                    ✓ Entendi, marcar como revisado
                   </button>
                 </div>
               )}
@@ -146,9 +147,56 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
 
       {filtered.length === 0 && (
         <div className="panel-card" style={{ textAlign: 'center', marginTop: '1rem' }}>
-          Nenhum termo encontrado para "{query}". Tente outra palavra-chave.
+          Nenhum termo encontrado para "{query}". Tente outra palavra simples.
         </div>
       )}
+
+      {/* Seção Dedicada de Fontes Consultadas */}
+      <section
+        id="fontes-consultadas"
+        className="panel-card"
+        style={{ marginTop: '2rem' }}
+        aria-labelledby="sources-heading"
+      >
+        <div className="section-header" style={{ marginBottom: '0.5rem' }}>
+          <div>
+            <h2 id="sources-heading" className="section-title">
+              📚 Fontes Oficiais Consultadas
+            </h2>
+            <p className="section-subtitle">
+              Todo o conteúdo educativo desta plataforma foi baseado nas leis brasileiras, normas de
+              Pernambuco e cartilhas oficiais abaixo:
+            </p>
+          </div>
+        </div>
+
+        <div className="sources-grid">
+          {OFFICIAL_SOURCES.map((source) => (
+            <article key={source.id} className="source-card">
+              <span className="tag tag-region" style={{ alignSelf: 'flex-start' }}>
+                {source.shortTag}
+              </span>
+              <h3 style={{ margin: '0.2rem 0 0', fontSize: '0.98rem', color: 'var(--pe-blue-dark)' }}>
+                {source.title}
+              </h3>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+                {source.organ}
+              </span>
+              <p style={{ margin: '0.25rem 0 0.5rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                {source.summary}
+              </p>
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="source-link"
+              >
+                Abrir fonte oficial ↗
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };

@@ -144,6 +144,7 @@ export const App: React.FC = () => {
             onToggleSharedMode={(enabled) => dispatch({ type: 'SET_SHARED_DEVICE_MODE', enabled })}
             onStartMission={(missionId) => navigate({ name: 'mission', missionId })}
             onOpenCleanDesk={() => navigate({ name: 'clean-desk' })}
+            onOpenSources={() => navigate({ name: 'glossary' })}
           />
         )}
 
@@ -209,13 +210,20 @@ export const App: React.FC = () => {
       <footer className="site-footer no-print">
         <div className="container footer-inner">
           <div>
-            <strong>Pernambuco Protege</strong> — Plataforma educativa sobre LGPD (Lei nº
-            13.709/2018), LAI (Lei nº 12.527/2011), Lei PE nº 14.804/2012 e Decreto PE nº
-            49.265/2020.
+            <strong>Pernambuco Protege</strong> — Plataforma educativa em linguagem simples sobre
+            LGPD, LAI, segurança digital e privacidade.{' '}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ marginLeft: '0.4rem' }}
+              onClick={() => navigate({ name: 'glossary' })}
+            >
+              📚 Fontes Consultadas
+            </button>
           </div>
           <div>
-            Conteúdo pedagógico (não substitui parecer jurídico). Em casos reais no Executivo
-            estadual, procure o Encarregado de Dados (DPO) do órgão ou a SCGE-PE.
+            Conteúdo educativo (não substitui orientação jurídica). Em casos reais no Governo de
+            Pernambuco, procure o Encarregado de Dados (DPO) do órgão ou a SCGE-PE.
           </div>
         </div>
       </footer>

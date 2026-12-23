@@ -70,10 +70,11 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
         <div className="player-card">
           <div className="player-scene-header">
             <SceneArtwork theme={mission.sceneTheme} />
+            <div className="player-scene-gradient" />
             <div className="player-scene-overlay">
               <span className="location-pill">📍 {mission.locationName}</span>
               <span className="location-pill">
-                {isPerfect ? '⭐ Pontuação Máxima!' : '✓ Missão Concluída'}
+                {isPerfect ? '⭐⭐⭐ Nota Máxima!' : '✓ Missão Concluída'}
               </span>
             </div>
           </div>
@@ -81,28 +82,28 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
           <div className="player-body">
             <h1 className="section-title" style={{ marginBottom: '0.5rem' }}>
               {isPerfect
-                ? `Parabéns! Você gabaritou "${mission.title}"!`
-                : `Missão "${mission.title}" concluída!`}
+                ? `Show de bola! Você acertou tudo em "${mission.title}"!`
+                : `Boa! Você concluiu "${mission.title}"!`}
             </h1>
             <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
-              Você conquistou <strong>{earnedXp} de {maxXp} XP</strong> nesta jornada.
+              Você ganhou <strong>{earnedXp} de {maxXp} XP</strong> nesta aventura.
               {riskyTopics.length > 0 &&
-                ' Os temas em que houve risco foram salvos automaticamente em "Pontos de Atenção" no seu Guia de Bolso para revisão rápida.'}
+                ' Os pontos que merecem revisão foram salvos em "Pontos de Atenção" no seu Guia de Bolso.'}
             </p>
 
             <div
               style={{
-                background: 'var(--bg-page)',
-                border: '1px solid var(--border-color)',
+                background: 'var(--pe-blue-light)',
+                border: '2px solid #c3daf7',
                 borderRadius: 'var(--radius-md)',
-                padding: '1rem 1.15rem',
+                padding: '1rem 1.2rem',
                 margin: '1.15rem 0',
               }}
             >
-              <strong style={{ display: 'block', marginBottom: '0.4rem' }}>
-                Competências praticadas nesta missão:
+              <strong style={{ display: 'block', marginBottom: '0.4rem', color: 'var(--pe-blue-dark)' }}>
+                O que você praticou aqui:
               </strong>
-              <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
+              <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
                 {mission.competencies.map((comp) => (
                   <li key={comp}>{comp}</li>
                 ))}
@@ -111,10 +112,10 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
 
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <button type="button" className="btn btn-primary" onClick={onBackToMap}>
-                ← Voltar ao Mapa de Pernambuco
+                ← Escolher outro destino
               </button>
               <button type="button" className="btn btn-secondary" onClick={handleReplay}>
-                Jogar missão novamente
+                Jogar de novo
               </button>
             </div>
           </div>
@@ -129,35 +130,36 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
         <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToMap}>
           ← Voltar ao Mapa
         </button>
-        <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--pe-blue-dark)' }}>
-          Cena {sceneIndex + 1} de {mission.scenes.length} • {earnedXp} XP acumulados
+        <span className="xp-pill">
+          Desafio {sceneIndex + 1} de {mission.scenes.length} • {earnedXp} XP
         </span>
       </div>
 
       <article className="player-card" aria-labelledby="mission-title">
         <div className="player-scene-header">
           <SceneArtwork theme={mission.sceneTheme} />
+          <div className="player-scene-gradient" />
           <div className="player-scene-overlay">
             <span className="location-pill">📍 {scene.locationLabel}</span>
             <span className="location-pill">
-              {mission.role === 'cidadao' ? '🙋 Visão do Cidadão' : '🏛️ Visão do Servidor'}
+              {mission.role === 'cidadao' ? '🙋 Papel: Cidadão(ã)' : '🏛️ Papel: Servidor(a) PE'}
             </span>
           </div>
         </div>
 
         <div className="player-body">
-          <h1 id="mission-title" className="section-title" style={{ marginBottom: '0.85rem' }}>
+          <h1 id="mission-title" className="section-title" style={{ marginBottom: '0.9rem' }}>
             {mission.title}
           </h1>
 
-          {/* 1. Dialogue format */}
+          {/* 1. Diálogo */}
           {scene.format === 'dialogue' && (
             <div className="dialogue-box">
               {scene.speaker && (
                 <div className="speaker-name">
-                  {scene.speaker}{' '}
+                  💬 {scene.speaker}{' '}
                   {scene.speakerRole && (
-                    <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>
+                    <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>
                       — {scene.speakerRole}
                     </span>
                   )}
@@ -167,17 +169,17 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
             </div>
           )}
 
-          {/* 2. Document triage format (LAI x LGPD) */}
+          {/* 2. Documento LAI x LGPD */}
           {scene.format === 'document' && scene.document && (
             <>
               <p style={{ marginTop: 0 }}>{scene.narrative}</p>
               <div className="doc-preview" aria-label="Prévia de documento oficial simulado">
                 <div className="doc-header-row">
-                  <strong>{scene.document.header}</strong>
+                  <strong>📄 {scene.document.header}</strong>
                   <span>Protocolo: {scene.document.protocol}</span>
                 </div>
                 <div>
-                  <strong>Solicitante / Destino:</strong> {scene.document.requester}
+                  <strong>Quem pediu / Destino:</strong> {scene.document.requester}
                 </div>
                 <div>
                   <strong>Assunto:</strong> {scene.document.subject}
@@ -187,7 +189,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
             </>
           )}
 
-          {/* 3. Message / Phishing format */}
+          {/* 3. Mensagem / Golpe */}
           {scene.format === 'message' && scene.message && (
             <>
               <p style={{ marginTop: 0 }}>{scene.narrative}</p>
@@ -216,14 +218,11 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
             </>
           )}
 
-          {/* Choices */}
-          <div className="choices-list" role="group" aria-label="Opções de decisão">
+          {/* Opções */}
+          <div className="choices-list" role="group" aria-label="Escolha o que você faria">
             {scene.choices.map((choice) => {
               const isSelected = selectedChoice?.id === choice.id;
-              let stateClass = '';
-              if (isSelected) {
-                stateClass = `selected-${choice.quality}`;
-              }
+              const stateClass = isSelected ? `selected-${choice.quality}` : '';
               return (
                 <button
                   key={choice.id}
@@ -238,31 +237,31 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
             })}
           </div>
 
-          {/* Immediate human-centered feedback + Progressive disclosure legal basis */}
+          {/* Feedback claro + Base Legal e Fontes */}
           {selectedChoice && (
             <div className={`feedback-box ${selectedChoice.quality}`} role="status" aria-live="polite">
-              <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>
-                {selectedChoice.quality === 'ideal' && `✅ Decisão Ideal (+${selectedChoice.xp} XP)`}
-                {selectedChoice.quality === 'partial' && `⚠️ Atenção — Proteção Parcial (+${selectedChoice.xp} XP)`}
-                {selectedChoice.quality === 'risky' && `🚨 Risco de Privacidade ou Segurança (+${selectedChoice.xp} XP)`}
+              <div style={{ fontWeight: 800, marginBottom: '0.35rem', fontSize: '1.02rem' }}>
+                {selectedChoice.quality === 'ideal' && `🎉 Excelente escolha! (+${selectedChoice.xp} XP)`}
+                {selectedChoice.quality === 'partial' && `⚠️ Quase lá — dá para proteger ainda melhor (+${selectedChoice.xp} XP)`}
+                {selectedChoice.quality === 'risky' && `🚨 Atenção! Essa escolha traz risco (+${selectedChoice.xp} XP)`}
               </div>
               <p style={{ margin: 0 }}>{selectedChoice.consequence}</p>
 
               <details className="legal-drawer">
-                <summary>📚 Ver Base Legal e Aprofundar no Guia de Bolso</summary>
+                <summary>📚 Ver a lei e a fonte consultada</summary>
                 <p style={{ margin: '0.5rem 0 0.65rem' }}>{selectedChoice.legalBasis}</p>
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
                   onClick={() => onOpenGlossaryTopic(selectedChoice.glossaryTopicId)}
                 >
-                  Abrir conceito no Guia de Bolso →
+                  Abrir explicação simples + fontes no Guia de Bolso →
                 </button>
               </details>
 
               <div style={{ marginTop: '1rem' }}>
                 <button type="button" className="btn btn-primary" onClick={handleNext}>
-                  {sceneIndex + 1 < mission.scenes.length ? 'Próxima cena →' : 'Concluir missão ✓'}
+                  {sceneIndex + 1 < mission.scenes.length ? 'Próximo desafio →' : 'Finalizar missão ✓'}
                 </button>
               </div>
             </div>

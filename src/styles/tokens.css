@@ -1,51 +1,62 @@
 :root {
-  /* Paleta inspirada em Pernambuco: Azul Atlântico, Ocre/Frevo, Terracota de Olinda, Verde Zona da Mata */
-  --pe-blue: #003b71;
-  --pe-blue-dark: #00264d;
-  --pe-blue-light: #e8f1fa;
-  --pe-ochre: #d99b00;
-  --pe-ochre-soft: #fff6db;
-  --pe-coral: #c8432e;
-  --pe-coral-soft: #fdece9;
-  --pe-green: #1b7a58;
-  --pe-green-soft: #e6f5ee;
-  --pe-sertao: #b85d19;
-  --pe-sertao-soft: #fdf0e4;
+  /* Paleta vibrante inspirada no Interland + Cores de Pernambuco */
+  --pe-blue: #1459b3;
+  --pe-blue-dark: #0b3a7a;
+  --pe-blue-bright: #1e88e5;
+  --pe-blue-light: #e6f3ff;
 
-  /* Neutros acolhedores */
-  --bg-page: #faf6ef;
+  --pe-ochre: #f5a600;
+  --pe-ochre-dark: #c47f00;
+  --pe-ochre-soft: #fff8dc;
+
+  --pe-coral: #e54d38;
+  --pe-coral-dark: #b83322;
+  --pe-coral-soft: #ffece9;
+
+  --pe-green: #129463;
+  --pe-green-dark: #0c6e49;
+  --pe-green-soft: #e3f9ef;
+
+  --pe-sertao: #d96b1f;
+  --pe-sertao-dark: #a84d10;
+  --pe-sertao-soft: #fff1e3;
+
+  --pe-purple: #6049c7;
+  --pe-purple-dark: #45319e;
+  --pe-purple-soft: #f0edff;
+
+  /* Fundos luminosos e convidativos */
+  --bg-page: #f2f7fd;
   --bg-surface: #ffffff;
-  --bg-subtle: #f3ede2;
-  --border-color: #dfd6c7;
-  --border-strong: #c5b8a3;
+  --bg-subtle: #e9f0f9;
+  --border-color: #d6e2f0;
+  --border-strong: #b6c9e0;
 
-  --text-primary: #1a2433;
-  --text-secondary: #4a5568;
-  --text-muted: #5c6778;
+  --text-primary: #17263c;
+  --text-secondary: #43556d;
+  --text-muted: #5b6e87;
   --text-on-dark: #ffffff;
 
   /* Semânticos */
-  --status-ideal: #166534;
-  --status-ideal-bg: #dcfce7;
-  --status-partial: #92400e;
+  --status-ideal: #0f7a49;
+  --status-ideal-bg: #dcfce9;
+  --status-partial: #9a5400;
   --status-partial-bg: #fef3c7;
-  --status-risky: #991b1b;
-  --status-risky-bg: #fee2e2;
+  --status-risky: #b42318;
+  --status-risky-bg: #fee4e2;
 
-  /* Tipografia de sistema (zero chamadas externas) */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  /* Tipografia limpa e arredondada de sistema (zero chamadas externas) */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
 
-  /* Espaçamento e elevação */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  /* Raios generosos e táteis (estilo Interland) */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 2px 6px rgba(26, 36, 51, 0.06);
-  --shadow-md: 0 6px 20px rgba(26, 36, 51, 0.09);
-  --shadow-lg: 0 12px 32px rgba(26, 36, 51, 0.14);
-
-  --focus-ring: 0 0 0 3px rgba(217, 155, 0, 0.75);
+  --shadow-sm: 0 3px 10px rgba(20, 89, 179, 0.08);
+  --shadow-md: 0 10px 26px rgba(20, 89, 179, 0.12);
+  --shadow-lg: 0 18px 40px rgba(20, 89, 179, 0.16);
 }

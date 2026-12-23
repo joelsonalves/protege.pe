@@ -12,6 +12,14 @@ interface PernambucoMapProps {
   onToggleSharedMode: (enabled: boolean) => void;
   onStartMission: (missionId: string) => void;
   onOpenCleanDesk: () => void;
+  onOpenSources: () => void;
+}
+
+function getStars(bestXp: number, maxXp: number): string {
+  const ratio = bestXp / maxXp;
+  if (ratio >= 1) return '⭐⭐⭐';
+  if (ratio >= 0.6) return '⭐⭐☆';
+  return '⭐☆☆';
 }
 
 export const PernambucoMap: React.FC<PernambucoMapProps> = ({
@@ -22,6 +30,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
   onToggleSharedMode,
   onStartMission,
   onOpenCleanDesk,
+  onOpenSources,
 }) => {
   const [selectedRegion, setSelectedRegion] = useState<RegionId | 'all'>('all');
 
@@ -35,29 +44,29 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
 
   return (
     <div className="container">
-      {/* Hero with Role Switcher & Progress */}
+      {/* Hero estilo aventura Interland */}
       <section className="hero-card" aria-labelledby="hero-heading">
         <div className="hero-grid">
           <div>
             <span className="hero-eyebrow">
-              100% Gratuito • Sem Cadastro • Dados salvos apenas no seu navegador
+              🛡️ Gratuito • Sem cadastro • Tudo fica salvo só no seu navegador
             </span>
             <h1 id="hero-heading" className="hero-title">
-              Explore Pernambuco e domine LGPD, LAI e Privacidade na prática
+              Viaje por Pernambuco e vire craque em Privacidade e Transparência!
             </h1>
             <p className="hero-desc">
-              Escolha seu papel para vivenciar situações reais em órgãos públicos e no dia a dia —
-              do Recife Antigo à Feira de Caruaru e às margens do São Francisco em Petrolina.
+              Aprenda LGPD, LAI e segurança digital de um jeito leve e divertido. Escolha seu papel
+              e encare desafios reais do Recife Antigo, de Caruaru e de Petrolina.
             </p>
 
-            <div className="role-switcher" role="group" aria-label="Escolha seu papel na plataforma">
+            <div className="role-switcher" role="group" aria-label="Escolha seu papel na aventura">
               <button
                 type="button"
                 className={`role-btn ${state.activeRole === 'cidadao' ? 'active' : ''}`}
                 aria-pressed={state.activeRole === 'cidadao'}
                 onClick={() => onChangeRole('cidadao')}
               >
-                🙋 Cidadão(ã) Pernambucano(a)
+                🙋 Sou Cidadão(ã)
               </button>
               <button
                 type="button"
@@ -65,7 +74,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                 aria-pressed={state.activeRole === 'servidor'}
                 onClick={() => onChangeRole('servidor')}
               >
-                🏛️ Servidor(a) Público(a) de PE
+                🏛️ Sou Servidor(a) de PE
               </button>
             </div>
 
@@ -77,17 +86,16 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                   onChange={(e) => onToggleSharedMode(e.target.checked)}
                 />
                 <span>
-                  Modo computador compartilhado (não salvar progresso neste navegador — ideal para
-                  totens, escolas ou PCs de repartição)
+                  Estou em um computador compartilhado (não salvar meu progresso neste navegador)
                 </span>
               </label>
             </div>
           </div>
 
-          <div className="hero-progress-box" aria-label="Seu progresso atual">
+          <div className="hero-progress-box" aria-label="Seu painel de aventura">
             <div className="level-row">
               <span className="level-label">
-                Nível {progress.level.level} • {progress.level.title}
+                🚀 Nível {progress.level.level} • {progress.level.title}
               </span>
               <span className="level-xp">
                 {progress.totalXp} / {progress.maxPossibleXp} XP
@@ -107,180 +115,107 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
               />
             </div>
             <div className="hero-stats-mini">
-              <span>
-                Missões concluídas: <strong>{progress.completedMissionCount}/{progress.totalMissionCount}</strong>
-              </span>
-              <span>
-                Insígnias: <strong>{progress.unlockedBadgeIds.length}/8</strong>
-              </span>
-              <span>
-                Mesa Limpa: <strong>{state.cleanDeskFoundIds.length}/{CLEAN_DESK_ITEMS.length}</strong>
-              </span>
+              <div className="hero-stat-tile">
+                Missões
+                <strong>
+                  {progress.completedMissionCount}/{progress.totalMissionCount}
+                </strong>
+              </div>
+              <div className="hero-stat-tile">
+                Insígnias
+                <strong>{progress.unlockedBadgeIds.length}/8</strong>
+              </div>
+              <div className="hero-stat-tile">
+                Mesa Limpa
+                <strong>
+                  {state.cleanDeskFoundIds.length}/{CLEAN_DESK_ITEMS.length}
+                </strong>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stylized Route Map of Pernambuco */}
+      {/* Mundos de Pernambuco (Inspirado nas Ilhas do Interland) */}
       <section className="map-visual-card" aria-labelledby="map-heading">
         <div className="section-header">
           <div>
             <h2 id="map-heading" className="section-title">
-              Rota de Pernambuco — {state.activeRole === 'cidadao' ? 'Trilha do Cidadão' : 'Trilha do Servidor Estadual'}
+              Escolha seu destino em Pernambuco
             </h2>
             <p className="section-subtitle">
-              Clique em uma região no mapa ou filtre abaixo. Você pode alternar entre Cidadão e Servidor a qualquer momento sem perder seu progresso.
+              Mostrando a{' '}
+              <strong>
+                {state.activeRole === 'cidadao'
+                  ? 'Trilha do Cidadão Pernambucano'
+                  : 'Trilha do Servidor Público de Pernambuco'}
+              </strong>
+              . Você pode trocar de papel a qualquer hora sem perder seus pontos!
             </p>
           </div>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenSources}>
+            📚 Ver Fontes Consultadas
+          </button>
         </div>
 
-        {/* Stylized Pernambuco Silhouette Route SVG */}
-        <div style={{ marginBottom: '1.1rem', overflowX: 'auto' }}>
-          <svg
-            viewBox="0 0 880 175"
-            width="100%"
-            style={{ minWidth: '520px', maxHeight: '175px', display: 'block' }}
-            role="img"
-            aria-label="Mapa estilizado de Pernambuco ligando Sertão (Petrolina), Agreste (Caruaru) e Capital (Recife e Olinda)"
-          >
-            <rect width="880" height="175" rx="14" fill="#f7f2e7" stroke="#dfd6c7" />
-            {/* Silhueta abstrata acolhedora de Pernambuco (alongada Leste-Oeste) */}
-            <path
-              d="M42 115 C75 68, 175 48, 315 58 C445 66, 560 44, 710 52 C785 56, 825 78, 835 106 C820 132, 740 138, 635 130 C510 120, 390 136, 250 132 C145 128, 70 136, 42 115 Z"
-              fill="#e9dfc9"
-              stroke="#c9baa0"
-              strokeWidth="2.5"
-            />
-            {/* Linha da jornada Sertão -> Agreste -> Capital */}
-            <path
-              d="M150 94 Q320 74 475 94 T755 90"
-              stroke="#003b71"
-              strokeWidth="3.5"
-              strokeDasharray="8 6"
-              fill="none"
-            />
-
-            {/* Sertão */}
-            <g
-              className="desk-hotspot"
-              role="button"
-              tabIndex={0}
-              aria-label="Filtrar missões do Sertão (Petrolina)"
-              onClick={() => setSelectedRegion('sertao')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelectedRegion('sertao');
-                }
-              }}
-            >
-              <circle
-                cx="150"
-                cy="94"
-                r={selectedRegion === 'sertao' ? 22 : 17}
-                fill="#b85d19"
-                stroke="#ffffff"
-                strokeWidth="3"
-              />
-              <text x="150" y="99" textAnchor="middle" fill="#ffffff" fontSize="14">☀️</text>
-              <text x="150" y="136" textAnchor="middle" fill="#1a2433" fontSize="13" fontWeight="bold">
-                Sertão • Petrolina
-              </text>
-              <text x="150" y="152" textAnchor="middle" fill="#5c6778" fontSize="11">
-                GRE, Escola e Ouvidoria
-              </text>
-            </g>
-
-            {/* Agreste */}
-            <g
-              className="desk-hotspot"
-              role="button"
-              tabIndex={0}
-              aria-label="Filtrar missões do Agreste (Caruaru)"
-              onClick={() => setSelectedRegion('agreste')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelectedRegion('agreste');
-                }
-              }}
-            >
-              <circle
-                cx="475"
-                cy="94"
-                r={selectedRegion === 'agreste' ? 22 : 17}
-                fill="#1b7a58"
-                stroke="#ffffff"
-                strokeWidth="3"
-              />
-              <text x="475" y="99" textAnchor="middle" fill="#ffffff" fontSize="14">🌵</text>
-              <text x="475" y="136" textAnchor="middle" fill="#1a2433" fontSize="13" fontWeight="bold">
-                Agreste • Caruaru
-              </text>
-              <text x="475" y="152" textAnchor="middle" fill="#5c6778" fontSize="11">
-                UPA e Feira de Caruaru
-              </text>
-            </g>
-
-            {/* Capital / RMR */}
-            <g
-              className="desk-hotspot"
-              role="button"
-              tabIndex={0}
-              aria-label="Filtrar missões da Capital e RMR (Recife e Olinda)"
-              onClick={() => setSelectedRegion('capital')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelectedRegion('capital');
-                }
-              }}
-            >
-              <circle
-                cx="755"
-                cy="90"
-                r={selectedRegion === 'capital' ? 22 : 17}
-                fill="#003b71"
-                stroke="#ffffff"
-                strokeWidth="3"
-              />
-              <text x="755" y="95" textAnchor="middle" fill="#ffffff" fontSize="14">🌊</text>
-              <text x="755" y="134" textAnchor="middle" fill="#1a2433" fontSize="13" fontWeight="bold">
-                Capital • Recife / RMR
-              </text>
-              <text x="755" y="150" textAnchor="middle" fill="#5c6778" fontSize="11">
-                Expresso Cidadão e Secretarias
-              </text>
-            </g>
-          </svg>
-        </div>
-
-        {/* Region Filter Tabs */}
-        <div className="region-tabs" role="tablist" aria-label="Filtrar por região de Pernambuco">
+        <div className="worlds-grid" role="tablist" aria-label="Filtrar destinos por região de Pernambuco">
           <button
             type="button"
             role="tab"
             aria-selected={selectedRegion === 'all'}
-            className={`region-tab ${selectedRegion === 'all' ? 'active' : ''}`}
+            className={`world-pill-card world-all ${selectedRegion === 'all' ? 'active' : ''}`}
             onClick={() => setSelectedRegion('all')}
           >
-            Todas as Regiões ({roleMissions.length})
+            <span className="world-title">🗺️ Todo Pernambuco</span>
+            <span className="world-sub">Ver todas as {roleMissions.length} missões deste papel</span>
           </button>
-          {REGIONS.map((region) => (
-            <button
-              key={region.id}
-              type="button"
-              role="tab"
-              aria-selected={selectedRegion === region.id}
-              className={`region-tab ${selectedRegion === region.id ? 'active' : ''}`}
-              onClick={() => setSelectedRegion(region.id)}
-            >
-              {region.name}
-            </button>
-          ))}
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedRegion === 'capital'}
+            className={`world-pill-card world-capital ${selectedRegion === 'capital' ? 'active' : ''}`}
+            onClick={() => setSelectedRegion('capital')}
+          >
+            <span className="world-title">🌊 Litoral & Recife Antigo</span>
+            <span className="world-sub">Expresso Cidadão e Secretarias</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedRegion === 'agreste'}
+            className={`world-pill-card world-agreste ${selectedRegion === 'agreste' ? 'active' : ''}`}
+            onClick={() => setSelectedRegion('agreste')}
+          >
+            <span className="world-title">🌵 Agreste & Caruaru</span>
+            <span className="world-sub">UPA 24h e Feira de Caruaru</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedRegion === 'sertao'}
+            className={`world-pill-card world-sertao ${selectedRegion === 'sertao' ? 'active' : ''}`}
+            onClick={() => setSelectedRegion('sertao')}
+          >
+            <span className="world-title">☀️ Sertão & Petrolina</span>
+            <span className="world-sub">Escola Estadual e Ouvidoria</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedRegion === 'estadual'}
+            className={`world-pill-card world-estadual ${selectedRegion === 'estadual' ? 'active' : ''}`}
+            onClick={() => setSelectedRegion('estadual')}
+          >
+            <span className="world-title">⚡ Laboratório Digital</span>
+            <span className="world-sub">Treino prático de golpes e LAI</span>
+          </button>
         </div>
 
-        {/* Mission Cards */}
+        {/* Cards de Missões com Imagens Realistas */}
         <div className="missions-grid">
           {visibleMissions.map((mission) => {
             const outcome = state.missionProgress[mission.id];
@@ -289,34 +224,40 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
               <article key={mission.id} className="mission-card">
                 <div className="mission-scene-banner">
                   <SceneArtwork theme={mission.sceneTheme} compact />
+                  <span className="scene-badge-float">
+                    {regionNameById[mission.regionId]}
+                  </span>
+                  {outcome && (
+                    <span className="scene-stars-float" aria-label={`Desempenho: ${outcome.bestXp} de ${maxXp} XP`}>
+                      {getStars(outcome.bestXp, maxXp)}
+                    </span>
+                  )}
                 </div>
                 <div className="mission-body">
                   <div className="mission-meta">
-                    <span className="tag tag-region">
-                      {regionNameById[mission.regionId]}
-                    </span>
+                    <span className="tag tag-region">📍 {mission.locationName}</span>
                     {outcome ? (
                       <span className={`tag ${outcome.perfect ? 'tag-perfect' : 'tag-done'}`}>
-                        {outcome.perfect ? '⭐ 100% Perfeito' : `✓ ${outcome.bestXp}/${maxXp} XP`}
+                        {outcome.perfect ? '100% Perfeito' : `${outcome.bestXp}/${maxXp} XP`}
                       </span>
                     ) : (
                       <span style={{ color: 'var(--text-muted)' }}>
-                        ~{mission.estimatedMinutes} min • {maxXp} XP
+                        ⏱️ {mission.estimatedMinutes} min • {maxXp} XP
                       </span>
                     )}
                   </div>
                   <h3 className="mission-title">{mission.title}</h3>
                   <p className="mission-desc">{mission.subtitle}</p>
                   <div className="mission-footer">
-                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                      📍 {mission.locationName}
+                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                      {mission.scenes.length} desafios práticos
                     </span>
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"
                       onClick={() => onStartMission(mission.id)}
                     >
-                      {outcome ? 'Jogar novamente' : 'Iniciar missão'}
+                      {outcome ? 'Jogar de novo →' : 'Jogar agora →'}
                     </button>
                   </div>
                 </div>
@@ -326,26 +267,26 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
         </div>
       </section>
 
-      {/* Clean Desk Interactive Mini-Game Spotlight */}
+      {/* Mini-Jogo Interativo Mesa Limpa */}
       <section className="lab-spotlight" aria-labelledby="lab-desk-heading">
-        <div style={{ maxWidth: '640px' }}>
-          <span className="tag tag-perfect" style={{ marginBottom: '0.4rem' }}>
-            🔍 Mini-Jogo Interativo • Para Cidadãos e Servidores
+        <div style={{ maxWidth: '660px' }}>
+          <span className="tag tag-perfect" style={{ marginBottom: '0.45rem' }}>
+            🔍 Desafio Visual • Para Cidadãos e Servidores
           </span>
           <h2 id="lab-desk-heading" className="section-title" style={{ marginTop: '0.2rem' }}>
-            Laboratório Mesa Limpa — Olho de Lince no Balcão Público
+            Jogo da Mesa Limpa: ache os 5 descuidos no balcão!
           </h2>
           <p className="section-subtitle">
-            Inspecione uma estação de atendimento público interativa e encontre 5 falhas reais de
-            segurança e privacidade (senhas, tela desbloqueada, documentos sensíveis, USB e
-            impressora).
+            Olhe com atenção para a mesa de um órgão público em Pernambuco e clique nos 5 erros de
+            segurança (senha anotada, tela aberta, documentos à vista, pen drive estranho e folhas
+            na impressora).
           </p>
         </div>
         <div>
           <button type="button" className="btn btn-accent" onClick={onOpenCleanDesk}>
             {state.cleanDeskFoundIds.length === CLEAN_DESK_ITEMS.length
-              ? '✓ Rejogar Mesa Limpa'
-              : `Abrir Mesa Limpa (${state.cleanDeskFoundIds.length}/${CLEAN_DESK_ITEMS.length})`}
+              ? '✓ Jogar Mesa Limpa de novo'
+              : `Abrir Mesa Limpa (${state.cleanDeskFoundIds.length}/${CLEAN_DESK_ITEMS.length}) →`}
           </button>
         </div>
       </section>
