@@ -6,12 +6,15 @@ import { CLEAN_DESK_ITEMS } from '../src/data/cleanDesk';
 import { GLOSSARY_ENTRIES } from '../src/data/glossary';
 
 describe('gameReducer and deterministic progression', () => {
-  it('starts at level 1 with 0 XP and no badges', () => {
+  it('starts at level 1 with 0 XP and no badges, with 200 citizen + 200 servant missions', () => {
     const progress = deriveProgress(INITIAL_STATE, MISSIONS);
     expect(progress.totalXp).toBe(0);
     expect(progress.level.level).toBe(1);
     expect(progress.unlockedBadgeIds).toEqual([]);
-    expect(progress.maxPossibleXp).toBe(1100);
+    expect(MISSIONS.filter((m) => m.role === 'cidadao').length).toBe(200);
+    expect(MISSIONS.filter((m) => m.role === 'servidor').length).toBe(200);
+    expect(new Set(MISSIONS.map((m) => m.id)).size).toBe(400);
+    expect(progress.maxPossibleXp).toBe(400 * 120 + 260);
   });
 
   it('keeps best XP on replay and never double-counts XP', () => {
@@ -85,7 +88,7 @@ describe('gameReducer and deterministic progression', () => {
 
     progress = deriveProgress(state, MISSIONS);
     expect(progress.unlockedBadgeIds).toContain('olho-de-lince');
-    expect(progress.totalXp).toBe(240 + 140); // 380 XP -> Level 3
+    expect(progress.totalXp).toBe(240 + 260); // 500 XP -> Level 3
     expect(progress.level.level).toBe(3);
 
     // Complete 3 more missions to cross 600 XP
@@ -104,7 +107,7 @@ describe('gameReducer and deterministic progression', () => {
     }
 
     progress = deriveProgress(state, MISSIONS);
-    expect(progress.totalXp).toBe(740);
+    expect(progress.totalXp).toBe(860);
     expect(progress.unlockedBadgeIds).toContain('forca-do-agreste');
     expect(progress.unlockedBadgeIds).toContain('guardiao-de-pe');
     expect(getLevelForXp(850).level).toBe(5);

@@ -159,11 +159,10 @@ export function deriveProgress(state: GameState, missions: Mission[]): DerivedPr
         );
 
   const regionDone = (regionId: Mission['regionId']): boolean => {
-    const regionMissions = missions.filter((m) => m.regionId === regionId);
-    return (
-      regionMissions.length > 0 &&
-      regionMissions.every((m) => Boolean(state.missionProgress[m.id]))
-    );
+    const completedInRegion = missions.filter(
+      (m) => m.regionId === regionId && Boolean(state.missionProgress[m.id])
+    ).length;
+    return completedInRegion >= 2;
   };
 
   const unlockedBadgeIds: string[] = [];
@@ -172,7 +171,7 @@ export function deriveProgress(state: GameState, missions: Mission[]): DerivedPr
     'selo-marco-zero': regionDone('capital'),
     'forca-do-agreste': regionDone('agreste'),
     'escudo-do-sertao': regionDone('sertao'),
-    'olho-de-lince': state.cleanDeskFoundIds.length === CLEAN_DESK_ITEMS.length,
+    'olho-de-lince': state.cleanDeskFoundIds.length >= 4,
     'nota-dez': hasPerfectMission,
     'visao-completa': completedByRole.cidadao >= 1 && completedByRole.servidor >= 1,
     'guardiao-de-pe': totalXp >= 600,

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { DerivedProgress, GameState, Mission, RegionId, Role } from '../types/game';
 import { REGIONS } from '../data/regions';
 import { CLEAN_DESK_ITEMS } from '../data/cleanDesk';
@@ -14,6 +14,8 @@ interface PernambucoMapProps {
   onOpenCleanDesk: () => void;
   onOpenSources: () => void;
 }
+
+const PAGE_SIZE = 12;
 
 function getStars(bestXp: number, maxXp: number): string {
   const ratio = bestXp / maxXp;
@@ -33,14 +35,55 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
   onOpenSources,
 }) => {
   const [selectedRegion, setSelectedRegion] = useState<RegionId | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'todo' | 'done'>('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const roleMissions = missions.filter((m) => m.role === state.activeRole);
-  const visibleMissions =
-    selectedRegion === 'all'
-      ? roleMissions
-      : roleMissions.filter((m) => m.regionId === selectedRegion);
+  const roleMissions = useMemo(
+    () => missions.filter((m) => m.role === state.activeRole),
+    [missions, state.activeRole]
+  );
 
-  const regionNameById = Object.fromEntries(REGIONS.map((r) => [r.id, r.name]));
+  const filteredMissions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return roleMissions.filter((m) => {
+      if (selectedRegion !== 'all' && m.regionId !== selectedRegion) return false;
+      const isDone = Boolean(state.missionProgress[m.id]);
+      if (statusFilter === 'done' && !isDone) return false;
+      if (statusFilter === 'todo' && isDone) return false;
+      if (!q) return true;
+      return (
+        m.title.toLowerCase().includes(q) ||
+        m.subtitle.toLowerCase().includes(q) ||
+        m.locationName.toLowerCase().includes(q) ||
+        m.competencies.some((c) => c.toLowerCase().includes(q))
+      );
+    });
+  }, [roleMissions, selectedRegion, statusFilter, searchQuery, state.missionProgress]);
+
+  const displayedMissions = filteredMissions.slice(0, visibleCount);
+  const regionNameById = useMemo(
+    () => Object.fromEntries(REGIONS.map((r) => [r.id, r.name])),
+    []
+  );
+
+  const handleSelectRegion = (region: RegionId | 'all') => {
+    setSelectedRegion(region);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleRoleSwitch = (role: Role) => {
+    onChangeRole(role);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleRandomMission = () => {
+    const pool = filteredMissions.filter((m) => !state.missionProgress[m.id]);
+    const list = pool.length > 0 ? pool : filteredMissions;
+    if (list.length === 0) return;
+    const picked = list[Math.floor(Math.random() * list.length)];
+    onStartMission(picked.id);
+  };
 
   return (
     <div className="container">
@@ -49,14 +92,15 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
         <div className="hero-grid">
           <div>
             <span className="hero-eyebrow">
-              🛡️ Gratuito • Sem cadastro • Tudo fica salvo só no seu navegador
+              🛡️ 400 Missões (200 Cidadão + 200 Servidor) • Salvo só no seu navegador
             </span>
             <h1 id="hero-heading" className="hero-title">
               Viaje por Pernambuco e vire craque em Privacidade e Transparência!
             </h1>
             <p className="hero-desc">
               Aprenda LGPD, LAI e segurança digital de um jeito leve e divertido. Escolha seu papel
-              e encare desafios reais do Recife Antigo, de Caruaru e de Petrolina.
+              e encare desafios reais por 30 cidades — do Recife Antigo a Caruaru, Petrolina e
+              Fernando de Noronha.
             </p>
 
             <div className="role-switcher" role="group" aria-label="Escolha seu papel na aventura">
@@ -64,17 +108,17 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                 type="button"
                 className={`role-btn ${state.activeRole === 'cidadao' ? 'active' : ''}`}
                 aria-pressed={state.activeRole === 'cidadao'}
-                onClick={() => onChangeRole('cidadao')}
+                onClick={() => handleRoleSwitch('cidadao')}
               >
-                🙋 Sou Cidadão(ã)
+                🙋 Sou Cidadão(ã) (200)
               </button>
               <button
                 type="button"
                 className={`role-btn ${state.activeRole === 'servidor' ? 'active' : ''}`}
                 aria-pressed={state.activeRole === 'servidor'}
-                onClick={() => onChangeRole('servidor')}
+                onClick={() => handleRoleSwitch('servidor')}
               >
-                🏛️ Sou Servidor(a) de PE
+                🏛️ Sou Servidor(a) de PE (200)
               </button>
             </div>
 
@@ -97,9 +141,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
               <span className="level-label">
                 🚀 Nível {progress.level.level} • {progress.level.title}
               </span>
-              <span className="level-xp">
-                {progress.totalXp} / {progress.maxPossibleXp} XP
-              </span>
+              <span className="level-xp">{progress.totalXp} XP</span>
             </div>
             <div
               className="progress-track"
@@ -116,7 +158,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             </div>
             <div className="hero-stats-mini">
               <div className="hero-stat-tile">
-                Missões
+                Concluídas
                 <strong>
                   {progress.completedMissionCount}/{progress.totalMissionCount}
                 </strong>
@@ -144,18 +186,25 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
               Escolha seu destino em Pernambuco
             </h2>
             <p className="section-subtitle">
-              Mostrando a{' '}
+              Mostrando{' '}
               <strong>
-                {state.activeRole === 'cidadao'
-                  ? 'Trilha do Cidadão Pernambucano'
-                  : 'Trilha do Servidor Público de Pernambuco'}
+                {filteredMissions.length} de {roleMissions.length} missões
+              </strong>{' '}
+              na trilha de{' '}
+              <strong>
+                {state.activeRole === 'cidadao' ? 'Cidadão Pernambucano' : 'Servidor Público de PE'}
               </strong>
-              . Você pode trocar de papel a qualquer hora sem perder seus pontos!
+              .
             </p>
           </div>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenSources}>
-            📚 Ver Fontes Consultadas
-          </button>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-accent btn-sm" onClick={handleRandomMission}>
+              🎲 Missão Surpresa
+            </button>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenSources}>
+              📚 Fontes Consultadas
+            </button>
+          </div>
         </div>
 
         <div className="worlds-grid" role="tablist" aria-label="Filtrar destinos por região de Pernambuco">
@@ -164,10 +213,10 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             role="tab"
             aria-selected={selectedRegion === 'all'}
             className={`world-pill-card world-all ${selectedRegion === 'all' ? 'active' : ''}`}
-            onClick={() => setSelectedRegion('all')}
+            onClick={() => handleSelectRegion('all')}
           >
             <span className="world-title">🗺️ Todo Pernambuco</span>
-            <span className="world-sub">Ver todas as {roleMissions.length} missões deste papel</span>
+            <span className="world-sub">{roleMissions.length} missões neste papel</span>
           </button>
 
           <button
@@ -175,10 +224,10 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             role="tab"
             aria-selected={selectedRegion === 'capital'}
             className={`world-pill-card world-capital ${selectedRegion === 'capital' ? 'active' : ''}`}
-            onClick={() => setSelectedRegion('capital')}
+            onClick={() => handleSelectRegion('capital')}
           >
-            <span className="world-title">🌊 Litoral & Recife Antigo</span>
-            <span className="world-sub">Expresso Cidadão e Secretarias</span>
+            <span className="world-title">🌊 Litoral & RMR</span>
+            <span className="world-sub">Recife, Olinda, Jaboatão, Ipojuca...</span>
           </button>
 
           <button
@@ -186,10 +235,10 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             role="tab"
             aria-selected={selectedRegion === 'agreste'}
             className={`world-pill-card world-agreste ${selectedRegion === 'agreste' ? 'active' : ''}`}
-            onClick={() => setSelectedRegion('agreste')}
+            onClick={() => handleSelectRegion('agreste')}
           >
-            <span className="world-title">🌵 Agreste & Caruaru</span>
-            <span className="world-sub">UPA 24h e Feira de Caruaru</span>
+            <span className="world-title">🌵 Agreste</span>
+            <span className="world-sub">Caruaru, Garanhuns, Gravatá...</span>
           </button>
 
           <button
@@ -197,10 +246,10 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             role="tab"
             aria-selected={selectedRegion === 'sertao'}
             className={`world-pill-card world-sertao ${selectedRegion === 'sertao' ? 'active' : ''}`}
-            onClick={() => setSelectedRegion('sertao')}
+            onClick={() => handleSelectRegion('sertao')}
           >
-            <span className="world-title">☀️ Sertão & Petrolina</span>
-            <span className="world-sub">Escola Estadual e Ouvidoria</span>
+            <span className="world-title">☀️ Sertão</span>
+            <span className="world-sub">Petrolina, Serra Talhada, Arcoverde...</span>
           </button>
 
           <button
@@ -208,27 +257,75 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             role="tab"
             aria-selected={selectedRegion === 'estadual'}
             className={`world-pill-card world-estadual ${selectedRegion === 'estadual' ? 'active' : ''}`}
-            onClick={() => setSelectedRegion('estadual')}
+            onClick={() => handleSelectRegion('estadual')}
           >
-            <span className="world-title">⚡ Laboratório Digital</span>
-            <span className="world-sub">Treino prático de golpes e LAI</span>
+            <span className="world-title">⚡ Estadual & Noronha</span>
+            <span className="world-sub">Laboratórios, Mata Sul e Noronha</span>
           </button>
+        </div>
+
+        {/* Busca e Filtro de Status para navegar com facilidade pelas 200 missões */}
+        <div className="glossary-controls" style={{ marginBottom: '1.25rem' }}>
+          <input
+            type="search"
+            className="search-input"
+            placeholder="Buscar por cidade, órgão ou assunto (ex.: Olinda, Caruaru, Petrolina, UPA, WhatsApp, SEI-PE)..."
+            aria-label="Buscar missões por cidade, órgão ou tema"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
+          />
+          <div className="region-tabs" style={{ marginBottom: 0 }}>
+            <button
+              type="button"
+              className={`region-tab ${statusFilter === 'all' ? 'active' : ''}`}
+              onClick={() => {
+                setStatusFilter('all');
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              Todas
+            </button>
+            <button
+              type="button"
+              className={`region-tab ${statusFilter === 'todo' ? 'active' : ''}`}
+              onClick={() => {
+                setStatusFilter('todo');
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              Não jogadas
+            </button>
+            <button
+              type="button"
+              className={`region-tab ${statusFilter === 'done' ? 'active' : ''}`}
+              onClick={() => {
+                setStatusFilter('done');
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              Concluídas
+            </button>
+          </div>
         </div>
 
         {/* Cards de Missões com Imagens Realistas */}
         <div className="missions-grid">
-          {visibleMissions.map((mission) => {
+          {displayedMissions.map((mission) => {
             const outcome = state.missionProgress[mission.id];
             const maxXp = mission.scenes.length * 40;
             return (
               <article key={mission.id} className="mission-card">
                 <div className="mission-scene-banner">
                   <SceneArtwork theme={mission.sceneTheme} compact />
-                  <span className="scene-badge-float">
-                    {regionNameById[mission.regionId]}
-                  </span>
+                  <span className="scene-badge-float">{regionNameById[mission.regionId]}</span>
                   {outcome && (
-                    <span className="scene-stars-float" aria-label={`Desempenho: ${outcome.bestXp} de ${maxXp} XP`}>
+                    <span
+                      className="scene-stars-float"
+                      aria-label={`Desempenho: ${outcome.bestXp} de ${maxXp} XP`}
+                    >
                       {getStars(outcome.bestXp, maxXp)}
                     </span>
                   )}
@@ -249,7 +346,9 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                   <h3 className="mission-title">{mission.title}</h3>
                   <p className="mission-desc">{mission.subtitle}</p>
                   <div className="mission-footer">
-                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                    <span
+                      style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}
+                    >
                       {mission.scenes.length} desafios práticos
                     </span>
                     <button
@@ -265,6 +364,26 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             );
           })}
         </div>
+
+        {displayedMissions.length === 0 && (
+          <div className="panel-card" style={{ textAlign: 'center', marginTop: '1rem' }}>
+            Nenhuma missão encontrada com esse filtro. Tente limpar a busca ou escolher outra
+            região!
+          </div>
+        )}
+
+        {/* Paginação / Carregar mais */}
+        {visibleCount < filteredMissions.length && (
+          <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+            >
+              Mostrar mais missões ({displayedMissions.length} de {filteredMissions.length}) ↓
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Mini-Jogo Interativo Mesa Limpa */}
@@ -274,19 +393,17 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             🔍 Desafio Visual • Para Cidadãos e Servidores
           </span>
           <h2 id="lab-desk-heading" className="section-title" style={{ marginTop: '0.2rem' }}>
-            Jogo da Mesa Limpa: ache os 5 descuidos no balcão!
+            Jogo Dinâmico da Mesa Limpa: vistorie órgãos de Pernambuco!
           </h2>
           <p className="section-subtitle">
-            Olhe com atenção para a mesa de um órgão público em Pernambuco e clique nos 5 erros de
-            segurança (senha anotada, tela aberta, documentos à vista, pen drive estranho e folhas
-            na impressora).
+            Cada rodada sorteia um órgão diferente de PE com 4 descuidos reais + 2 itens seguros.
+            Jogue quantas rodadas quiser e colecione todos os {CLEAN_DESK_ITEMS.length} tipos de
+            risco!
           </p>
         </div>
         <div>
           <button type="button" className="btn btn-accent" onClick={onOpenCleanDesk}>
-            {state.cleanDeskFoundIds.length === CLEAN_DESK_ITEMS.length
-              ? '✓ Jogar Mesa Limpa de novo'
-              : `Abrir Mesa Limpa (${state.cleanDeskFoundIds.length}/${CLEAN_DESK_ITEMS.length}) →`}
+            🔄 Jogar Mesa Limpa ({state.cleanDeskFoundIds.length}/{CLEAN_DESK_ITEMS.length} riscos) →
           </button>
         </div>
       </section>

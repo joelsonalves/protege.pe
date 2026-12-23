@@ -1,6 +1,10 @@
 import { Mission } from '../types/game';
+import {
+  GENERATED_CIDADAO_MISSIONS,
+  GENERATED_SERVIDOR_MISSIONS,
+} from './missionCatalog';
 
-export const MISSIONS: Mission[] = [
+const FLAGSHIP_MISSIONS: Mission[] = [
   // =========================================================================
   // 1. CAPITAL & RMR — CIDADÃO
   // =========================================================================
@@ -1218,4 +1222,10 @@ export const MISSIONS: Mission[] = [
       },
     ],
   },
+];
+
+export const MISSIONS: Mission[] = [
+  ...FLAGSHIP_MISSIONS,
+  ...GENERATED_CIDADAO_MISSIONS,
+  ...GENERATED_SERVIDOR_MISSIONS,
 ];
