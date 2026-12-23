@@ -1,0 +1,51 @@
+:root {
+  /* Paleta inspirada em Pernambuco: Azul Atlântico, Ocre/Frevo, Terracota de Olinda, Verde Zona da Mata */
+  --pe-blue: #003b71;
+  --pe-blue-dark: #00264d;
+  --pe-blue-light: #e8f1fa;
+  --pe-ochre: #d99b00;
+  --pe-ochre-soft: #fff6db;
+  --pe-coral: #c8432e;
+  --pe-coral-soft: #fdece9;
+  --pe-green: #1b7a58;
+  --pe-green-soft: #e6f5ee;
+  --pe-sertao: #b85d19;
+  --pe-sertao-soft: #fdf0e4;
+
+  /* Neutros acolhedores */
+  --bg-page: #faf6ef;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3ede2;
+  --border-color: #dfd6c7;
+  --border-strong: #c5b8a3;
+
+  --text-primary: #1a2433;
+  --text-secondary: #4a5568;
+  --text-muted: #5c6778;
+  --text-on-dark: #ffffff;
+
+  /* Semânticos */
+  --status-ideal: #166534;
+  --status-ideal-bg: #dcfce7;
+  --status-partial: #92400e;
+  --status-partial-bg: #fef3c7;
+  --status-risky: #991b1b;
+  --status-risky-bg: #fee2e2;
+
+  /* Tipografia de sistema (zero chamadas externas) */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+
+  /* Espaçamento e elevação */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 6px rgba(26, 36, 51, 0.06);
+  --shadow-md: 0 6px 20px rgba(26, 36, 51, 0.09);
+  --shadow-lg: 0 12px 32px rgba(26, 36, 51, 0.14);
+
+  --focus-ring: 0 0 0 3px rgba(217, 155, 0, 0.75);
+}
