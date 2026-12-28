@@ -26,7 +26,7 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'pernambuco-protege-meus-dados.json';
+    link.download = 'protege-pe-meus-dados.json';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

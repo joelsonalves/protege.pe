@@ -1,4 +1,4 @@
-# Pernambuco Protege — LGPD, LAI, Segurança e Privacidade
+# Protege PE — LGPD, LAI, ECA Digital, Segurança e Privacidade
 
 Plataforma educativa gamificada, 100% estática e pronta para **GitHub Pages**, desenvolvida seguindo o **EGM (Engineered Goldfish Method)**. Ensina na prática **LGPD**, **LAI**, **Segurança da Informação** e **Privacidade** a partir de dois papéis — **Cidadão(ã) Pernambucano(a)** e **Servidor(a) Público(a) de Pernambuco** — em cenários acolhedores da Capital/RMR, do Agreste e do Sertão.
 

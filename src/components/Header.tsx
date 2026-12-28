@@ -72,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             className="brand-btn"
             onClick={() => handleNavClick({ name: 'map' })}
-            aria-label="Ir para o início do Pernambuco Protege"
+            aria-label="Ir para o início do Protege PE"
           >
             <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true">
               <rect width="36" height="36" rx="10" fill="#1459b3" />
@@ -82,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({
               <rect x="6" y="25" width="24" height="5" rx="2" fill="#129463" />
             </svg>
             <span>
-              <span className="brand-title">Pernambuco Protege</span>
+              <span className="brand-title">Protege PE</span>
               <span className="brand-sub">LGPD • LAI • ECA Digital</span>
             </span>
           </button>

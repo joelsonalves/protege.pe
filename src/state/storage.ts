@@ -154,7 +154,7 @@ export function serializeStateForExport(state: GameState): string {
   return JSON.stringify(
     {
       exportedAt: new Date().toISOString(),
-      platform: 'Pernambuco Protege',
+      platform: 'Protege PE',
       note: 'Cópia local gerada no navegador em formato interoperável (inspirado na LGPD — Art. 18, II e V). Nenhum dado foi enviado a servidores.',
       data: state,
     },

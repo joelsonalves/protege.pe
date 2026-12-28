@@ -5,7 +5,7 @@ export const LEVELS: LevelInfo[] = [
   { level: 2, title: 'Caminhante Consciente', minXp: 160, nextMinXp: 360 },
   { level: 3, title: 'Guardião do Agreste', minXp: 360, nextMinXp: 600 },
   { level: 4, title: 'Protetor da Transparência', minXp: 600, nextMinXp: 850 },
-  { level: 5, title: 'Mestre Pernambuco Protege', minXp: 850, nextMinXp: null },
+  { level: 5, title: 'Mestre Protege PE', minXp: 850, nextMinXp: null },
 ];
 
 export const BADGES: BadgeDefinition[] = [

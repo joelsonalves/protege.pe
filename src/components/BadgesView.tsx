@@ -19,7 +19,7 @@ function escapeXml(text: string): string {
 }
 
 function buildCertificateSvg(state: GameState, progress: DerivedProgress): string {
-  const displayName = state.playerName.trim() || 'Participante de Pernambuco Protege';
+  const displayName = state.playerName.trim() || 'Participante do Protege PE';
   const roleLabel =
     state.activeRole === 'cidadao'
       ? 'Trilha Cidadão(ã) Pernambucano(a)'
@@ -58,7 +58,7 @@ function buildCertificateSvg(state: GameState, progress: DerivedProgress): strin
     CERTIFICADO SIMBÓLICO DE COMPETÊNCIAS
   </text>
   <text x="560" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#4a5568">
-    Plataforma Educativa Pernambuco Protege — LGPD, LAI, Segurança e Privacidade
+    Plataforma Educativa Protege PE — LGPD, LAI, ECA Digital, Segurança e Privacidade
   </text>
 
   <text x="560" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#5c6778">
@@ -123,7 +123,7 @@ export const BadgesView: React.FC<BadgesViewProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'certificado-pernambuco-protege.svg';
+    link.download = 'certificado-protege-pe.svg';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

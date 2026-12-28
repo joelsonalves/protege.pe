@@ -204,8 +204,8 @@ export const App: React.FC = () => {
       <footer className="site-footer no-print">
         <div className="container footer-inner">
           <div>
-            <strong>Pernambuco Protege</strong> — Plataforma educativa em linguagem simples sobre
-            LGPD, LAI, segurança digital e privacidade.{' '}
+            <strong>Protege PE</strong> — Plataforma educativa em linguagem simples sobre
+            LGPD, LAI, ECA Digital, segurança digital e privacidade.{' '}
             <button
               type="button"
               className="btn btn-secondary btn-sm"

@@ -76,7 +76,7 @@ describe('storage persistence and privacy hardening', () => {
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
 
     const exported = JSON.parse(serializeStateForExport(INITIAL_STATE));
-    expect(exported.platform).toBe('Pernambuco Protege');
+    expect(exported.platform).toBe('Protege PE');
     expect(exported.data.schemaVersion).toBe(1);
   });
 });
