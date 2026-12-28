@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Choice, Mission } from '../types/game';
 import { SceneArtwork } from './SceneArtwork';
+import { getShuffledChoices } from '../utils/shuffleChoices';
 
 interface ScenarioPlayerProps {
   mission: Mission;
@@ -12,6 +13,12 @@ interface ScenarioPlayerProps {
   }) => void;
   onBackToMap: () => void;
   onOpenGlossaryTopic: (topicId: string) => void;
+}
+
+const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+function formatXpDelta(xp: number): string {
+  return xp >= 0 ? `+${xp} XP` : `${xp} XP`;
 }
 
 export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
@@ -28,6 +35,11 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
 
   const scene = mission.scenes[sceneIndex];
   const maxXp = mission.scenes.length * 40;
+
+  const shuffledChoices = useMemo(
+    () => getShuffledChoices(scene.id, scene.choices),
+    [scene.id, scene.choices]
+  );
 
   const handleSelectChoice = (choice: Choice) => {
     if (selectedChoice) return;
@@ -48,7 +60,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
       setFinished(true);
       onComplete({
         missionId: mission.id,
-        earnedXp,
+        earnedXp: Math.max(0, earnedXp),
         maxXp,
         attentionTopicIds: riskyTopics,
       });
@@ -65,6 +77,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
 
   if (finished) {
     const isPerfect = earnedXp === maxXp;
+    const savedXp = Math.max(0, earnedXp);
     return (
       <div className="container player-wrapper">
         <div className="player-card">
@@ -83,12 +96,13 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
             <h1 className="section-title" style={{ marginBottom: '0.5rem' }}>
               {isPerfect
                 ? `Show de bola! Você acertou tudo em "${mission.title}"!`
-                : `Boa! Você concluiu "${mission.title}"!`}
+                : `Missão "${mission.title}" concluída!`}
             </h1>
             <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
-              Você ganhou <strong>{earnedXp} de {maxXp} XP</strong> nesta aventura.
+              Saldo final desta tentativa: <strong>{earnedXp} XP</strong> (computado:{' '}
+              <strong>{savedXp} de {maxXp} XP</strong>).
               {riskyTopics.length > 0 &&
-                ' Os pontos que merecem revisão foram salvos em "Pontos de Atenção" no seu Guia de Bolso.'}
+                ' Os temas em que você perdeu pontos foram salvos em "Pontos de Atenção" no Guia de Bolso para revisão.'}
             </p>
 
             <div
@@ -130,8 +144,15 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
         <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToMap}>
           ← Voltar ao Mapa
         </button>
-        <span className="xp-pill">
-          Desafio {sceneIndex + 1} de {mission.scenes.length} • {earnedXp} XP
+        <span
+          className="xp-pill"
+          style={
+            earnedXp < 0
+              ? { background: 'var(--status-risky-bg)', borderColor: '#fca5a5', color: 'var(--status-risky)' }
+              : undefined
+          }
+        >
+          Desafio {sceneIndex + 1} de {mission.scenes.length} • Saldo: {earnedXp} XP
         </span>
       </div>
 
@@ -218,9 +239,9 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
             </>
           )}
 
-          {/* Opções */}
+          {/* 4 Opções Embaralhadas com Letras A/B/C/D */}
           <div className="choices-list" role="group" aria-label="Escolha o que você faria">
-            {scene.choices.map((choice) => {
+            {shuffledChoices.map((choice, idx) => {
               const isSelected = selectedChoice?.id === choice.id;
               const stateClass = isSelected ? `selected-${choice.quality}` : '';
               return (
@@ -231,19 +252,25 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
                   disabled={Boolean(selectedChoice)}
                   onClick={() => handleSelectChoice(choice)}
                 >
+                  <span style={{ color: 'var(--pe-blue)', marginRight: '0.55rem' }}>
+                    {OPTION_LETTERS[idx]})
+                  </span>
                   {choice.label}
                 </button>
               );
             })}
           </div>
 
-          {/* Feedback claro + Base Legal e Fontes */}
+          {/* Feedback claro com pontuação positiva ou negativa */}
           {selectedChoice && (
             <div className={`feedback-box ${selectedChoice.quality}`} role="status" aria-live="polite">
               <div style={{ fontWeight: 800, marginBottom: '0.35rem', fontSize: '1.02rem' }}>
-                {selectedChoice.quality === 'ideal' && `🎉 Excelente escolha! (+${selectedChoice.xp} XP)`}
-                {selectedChoice.quality === 'partial' && `⚠️ Quase lá — dá para proteger ainda melhor (+${selectedChoice.xp} XP)`}
-                {selectedChoice.quality === 'risky' && `🚨 Atenção! Essa escolha traz risco (+${selectedChoice.xp} XP)`}
+                {selectedChoice.quality === 'ideal' &&
+                  `🎉 Excelente escolha! (${formatXpDelta(selectedChoice.xp)})`}
+                {selectedChoice.quality === 'partial' &&
+                  `⚠️ Proteção incompleta (${formatXpDelta(selectedChoice.xp)})`}
+                {selectedChoice.quality === 'risky' &&
+                  `🚨 Resposta de risco — você perdeu pontos! (${formatXpDelta(selectedChoice.xp)})`}
               </div>
               <p style={{ margin: 0 }}>{selectedChoice.consequence}</p>
 

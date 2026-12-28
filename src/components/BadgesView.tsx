@@ -35,7 +35,7 @@ function buildCertificateSvg(state: GameState, progress: DerivedProgress): strin
       ? [
           '• Mesa Limpa e Tela Bloqueada (Win + L) ao sair',
           '• Tarjamento (LAI Art. 7º, § 2º) em vez de negar tudo',
-          '• Comunicar incidentes ao DPO / SCGE-PE imediatamente',
+          '• Comunicar incidentes ao Encarregado (DPO) do órgão / SCGE-PE',
         ]
       : [
           '• Perguntar a finalidade antes de informar CPF e dados',
@@ -73,7 +73,7 @@ function buildCertificateSvg(state: GameState, progress: DerivedProgress): strin
     ${escapeXml(roleLabel)} • Nível ${progress.level.level}: ${escapeXml(progress.level.title)}
   </text>
   <text x="560" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#4a5568">
-    Pontuação alcançada: ${progress.totalXp} XP • ${progress.completedMissionCount}/${progress.totalMissionCount} missões concluídas • ${progress.unlockedBadgeIds.length}/8 insígnias
+    Pontuação alcançada: ${progress.totalXp} XP • ${progress.completedMissionCount}/${progress.totalMissionCount} missões concluídas • ${progress.unlockedBadgeIds.length}/${BADGES.length} insígnias
   </text>
 
   <!-- Caixa Competências -->
@@ -101,7 +101,7 @@ function buildCertificateSvg(state: GameState, progress: DerivedProgress): strin
     .join('\n  ')}
 
   <text x="560" y="692" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#5c6778">
-    Emitido localmente no navegador do usuário em ${escapeXml(today)} • Documento educativo autodeclaratório (sem servidor)
+    Emitido localmente no navegador em ${escapeXml(today)} • Documento educativo autodeclaratório, sem validade como certificação oficial ou carga horária
   </text>
   <text x="560" y="716" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5c6778">
     Referências: LGPD (Lei nº 13.709/2018), LAI (Lei nº 12.527/2011), Lei PE nº 14.804/2012 e Decreto PE nº 49.265/2020
@@ -196,9 +196,10 @@ export const BadgesView: React.FC<BadgesViewProps> = ({
           Portfólio de Competências & Certificado Simbólico
         </h2>
         <p className="section-subtitle" style={{ marginBottom: '1rem' }}>
-          Gere um certificado educativo autodeclaratório 100% no seu navegador (sem enviar seu nome
-          para nenhum servidor), acompanhado das competências praticadas e de um checklist prático
-          para o seu dia a dia em Pernambuco.
+          Gere um certificado educativo simbólico e autodeclaratório 100% no seu navegador (sem
+          enviar seu nome para nenhum servidor e sem validade como certificação oficial ou
+          comprovação de carga horária), acompanhado das competências praticadas e de um checklist
+          prático para o seu dia a dia em Pernambuco.
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-end' }}>

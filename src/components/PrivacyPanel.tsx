@@ -31,13 +31,13 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    setStatusMsg('Arquivo JSON exportado diretamente pelo seu navegador (LGPD — Art. 18, V).');
+    setStatusMsg('Arquivo JSON exportado diretamente pelo seu navegador (cópia em formato interoperável — inspirado na LGPD, Art. 18, II e V).');
   };
 
   const handleConfirmDelete = () => {
     onResetAll();
     setConfirmingDelete(false);
-    setStatusMsg('Todos os seus dados locais foram eliminados do navegador (LGPD — Art. 18, VI).');
+    setStatusMsg('Todos os seus dados locais foram eliminados do navegador (direito à eliminação de dados opcionais — LGPD, Art. 18, VI).');
   };
 
   return (
@@ -53,9 +53,11 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({
           Minha Privacidade (LGPD na Prática)
         </h1>
         <p className="section-subtitle" style={{ marginBottom: '1rem' }}>
-          Esta plataforma aplica <strong>Privacy by Design</strong>: não utiliza servidor, banco de
-          dados, cookies de rastreamento, Google Analytics nem chamadas externas (bloqueadas por{' '}
-          <code>Content-Security-Policy: connect-src 'none'</code>).
+          Esta plataforma aplica <strong>Privacy by Design</strong> (LGPD, Art. 46, § 2º): não
+          envia nem armazena seus dados em servidores, não usa banco de dados, cookies de
+          rastreamento nem Google Analytics, e adota política restritiva de segurança (
+          <code>Content-Security-Policy</code> com <code>connect-src 'none'</code>) para impedir
+          conexões de dados a serviços externos.
         </p>
 
         <div
@@ -141,8 +143,9 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({
           Transparência Total: Dados Salvos Atualmente
         </h2>
         <p className="section-subtitle" style={{ marginBottom: '0.85rem' }}>
-          Abaixo está exatamente o objeto JSON armazenado no seu navegador (Direito de Acesso —
-          LGPD, Art. 18, II):
+          {state.sharedDeviceMode || !storageAvailable
+            ? 'Abaixo está exatamente o objeto JSON mantido apenas na memória desta aba — nada está gravado no localStorage (Direito de Acesso — LGPD, Art. 18, II):'
+            : 'Abaixo está exatamente o objeto JSON armazenado no seu navegador (Direito de Acesso — LGPD, Art. 18, II):'}
         </p>
         <pre className="json-viewer" aria-label="Visualizador JSON dos dados locais">
           {JSON.stringify(state, null, 2)}

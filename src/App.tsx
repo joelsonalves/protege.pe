@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useReducer, useState } from 'react';
+import React, { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { MISSIONS } from './data/missions';
 import { RouteView } from './types/game';
 import {
@@ -62,8 +62,14 @@ export const App: React.FC = () => {
 
   const progress = useMemo(() => deriveProgress(state, MISSIONS), [state]);
 
-  // Persist to localStorage whenever state changes
+  const skipNextSaveRef = useRef(false);
+
+  // Persist to localStorage whenever state changes (skips immediately after explicit delete)
   useEffect(() => {
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
     const res = saveStateToStorage(state);
     if (!res.ok && res.error) {
       setStorageNotice(res.error);
@@ -199,6 +205,7 @@ export const App: React.FC = () => {
             storageAvailable={initialLoad.storageAvailable}
             onToggleSharedMode={(enabled) => dispatch({ type: 'SET_SHARED_DEVICE_MODE', enabled })}
             onResetAll={() => {
+              skipNextSaveRef.current = true;
               clearStateFromStorage();
               dispatch({ type: 'RESET_ALL' });
             }}
@@ -222,8 +229,10 @@ export const App: React.FC = () => {
             </button>
           </div>
           <div>
-            Conteúdo educativo (não substitui orientação jurídica). Em casos reais no Governo de
-            Pernambuco, procure o Encarregado de Dados (DPO) do órgão ou a SCGE-PE.
+            Conteúdo educativo independente (não substitui orientação jurídica nem constitui canal
+            oficial de protocolo). Em casos reais no Governo de Pernambuco, procure o Encarregado
+            pelo Tratamento de Dados (DPO) do órgão ou a Ouvidoria/SCGE-PE; em demandas gerais de
+            proteção de dados, consulte a ANPD.
           </div>
         </div>
       </footer>

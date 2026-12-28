@@ -85,6 +85,15 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
     onStartMission(picked.id);
   };
 
+  const cidadaoTotal = useMemo(
+    () => missions.filter((m) => m.role === 'cidadao').length,
+    [missions]
+  );
+  const servidorTotal = useMemo(
+    () => missions.filter((m) => m.role === 'servidor').length,
+    [missions]
+  );
+
   return (
     <div className="container">
       {/* Hero estilo aventura Interland */}
@@ -92,15 +101,14 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
         <div className="hero-grid">
           <div>
             <span className="hero-eyebrow">
-              🛡️ 400 Missões (200 Cidadão + 200 Servidor) • Salvo só no seu navegador
+              🛡️ {missions.length} Missões 100% Únicas ({missions.length * 3} desafios) • Salvo só no seu navegador
             </span>
             <h1 id="hero-heading" className="hero-title">
               Viaje por Pernambuco e vire craque em Privacidade e Transparência!
             </h1>
             <p className="hero-desc">
-              Aprenda LGPD, LAI e segurança digital de um jeito leve e divertido. Escolha seu papel
-              e encare desafios reais por 30 cidades — do Recife Antigo a Caruaru, Petrolina e
-              Fernando de Noronha.
+              Aprenda LGPD, LAI e segurança digital de um jeito leve e divertido. Cada desafio é
+              único, com 4 opções embaralhadas e pontuação real (acertos somam XP, erros descontam).
             </p>
 
             <div className="role-switcher" role="group" aria-label="Escolha seu papel na aventura">
@@ -110,7 +118,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                 aria-pressed={state.activeRole === 'cidadao'}
                 onClick={() => handleRoleSwitch('cidadao')}
               >
-                🙋 Sou Cidadão(ã) (200)
+                🙋 Sou Cidadão(ã) ({cidadaoTotal})
               </button>
               <button
                 type="button"
@@ -118,7 +126,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                 aria-pressed={state.activeRole === 'servidor'}
                 onClick={() => handleRoleSwitch('servidor')}
               >
-                🏛️ Sou Servidor(a) de PE (200)
+                🏛️ Sou Servidor(a) de PE ({servidorTotal})
               </button>
             </div>
 

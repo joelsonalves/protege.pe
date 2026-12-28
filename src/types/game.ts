@@ -71,7 +71,21 @@ export interface Mission {
   regionId: RegionId;
   role: Role;
   locationName: string;
-  sceneTheme: 'expresso' | 'palacio' | 'upa' | 'feira' | 'escola' | 'ouvidoria' | 'lai-lab' | 'golpe-lab';
+  sceneTheme:
+    | 'expresso'
+    | 'palacio'
+    | 'upa'
+    | 'feira'
+    | 'escola'
+    | 'ouvidoria'
+    | 'lai-lab'
+    | 'golpe-lab'
+    | 'olinda'
+    | 'garanhuns'
+    | 'noronha'
+    | 'ipojuca'
+    | 'serra-talhada'
+    | 'jaboatao';
   estimatedMinutes: number;
   competencies: string[];
   scenes: Scene[];

@@ -93,7 +93,7 @@ export const CLEAN_DESK_ITEMS: CleanDeskItem[] = [
       'Um pen drive sem dono encontrado na sala de espera foi espetado no PC do órgão, podendo instalar vírus ou ransomware.',
     fixAction:
       'Nunca conecte USB desconhecido em equipamentos públicos. Entregue à equipe de TI para análise ou descarte.',
-    legalBasis: 'Boas Práticas de Segurança e Prevenção a Incidentes (LGPD Art. 48)',
+    legalBasis: 'LGPD — Art. 6º, VIII (Prevenção) e Art. 46 (Medidas de segurança); Boas Práticas CERT.br',
     glossaryTopicId: 'lgpd-incidente',
     x: 0, y: 0, width: 215, height: 122,
   },
@@ -116,8 +116,8 @@ export const CLEAN_DESK_ITEMS: CleanDeskItem[] = [
     riskDescription:
       'Cópias inteiras de RG, CPF e comprovantes de residência foram jogadas sem rasgar no cesto de lixo comum.',
     fixAction:
-      'Documentos com dados pessoais devem ser triturados em fragmentadora antes do descarte.',
-    legalBasis: 'LGPD — Art. 16 e Art. 46 (Eliminação segura de dados)',
+      'Cópias descartáveis e rascunhos com dados pessoais devem ser triturados em fragmentadora antes do descarte (documentos oficiais seguem a tabela de temporalidade).',
+    legalBasis: 'LGPD — Art. 16 e Art. 46 (Eliminação segura); Lei nº 8.159/1991 (Arquivos Públicos)',
     glossaryTopicId: 'seg-mesa-limpa',
     x: 0, y: 0, width: 215, height: 122,
   },
@@ -189,7 +189,7 @@ export const CLEAN_DESK_ITEMS: CleanDeskItem[] = [
       'Uma ficha de denúncia da Ouvidoria ficou aberta mostrando o nome e telefone de quem fez o relato.',
     fixAction:
       'Preserve rigorosamente o sigilo da identidade do denunciante (Lei nº 13.460/2017) e guarde o registro em local protegido.',
-    legalBasis: 'Lei nº 13.460/2017 e LAI — Art. 31',
+    legalBasis: 'Lei nº 13.460/2017, Art. 10, § 7º e LAI — Art. 31',
     glossaryTopicId: 'ouvidoria-sigilo',
     x: 0, y: 0, width: 215, height: 122,
   },

@@ -23,8 +23,8 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     shortTag: 'Pernambuco • LGPD',
     organ: 'Governo do Estado de Pernambuco / SCGE-PE',
     summary:
-      'Regulamenta a aplicação da LGPD nos órgãos e entidades do Poder Executivo de Pernambuco, definindo governança, Encarregado de Dados (DPO) e tratamento de incidentes.',
-    url: 'https://legis.alepe.pe.gov.br/texto.aspx?id=51378',
+      'Regulamenta a aplicação da LGPD nos órgãos e entidades do Poder Executivo de Pernambuco, definindo governança, Encarregado de Dados (DPO) e atuação da SCGE-PE.',
+    url: 'https://legis.alepe.pe.gov.br/texto.aspx?tiponorma=6&numero=49265&complemento=0&ano=2020',
   },
   {
     id: 'lai-federal',
@@ -41,8 +41,8 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     shortTag: 'Pernambuco • LAI',
     organ: 'Assembleia Legislativa / Governo de Pernambuco',
     summary:
-      'Estabelece os procedimentos de transparência ativa e passiva, Ouvidoria e acesso à informação no âmbito do Estado de Pernambuco.',
-    url: 'https://legis.alepe.pe.gov.br/texto.aspx?id=1753',
+      'Estabelece os procedimentos de transparência ativa e passiva, Ouvidoria e acesso à informação no âmbito do Poder Executivo do Estado de Pernambuco.',
+    url: 'https://legis.alepe.pe.gov.br/texto.aspx?tiponorma=1&numero=14804&complemento=0&ano=2012',
   },
   {
     id: 'lei-usuario-servicos',
@@ -50,16 +50,16 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     shortTag: 'Ouvidoria',
     organ: 'Presidência da República / Planalto',
     summary:
-      'Estabelece direitos dos usuários de serviços públicos, atuação das Ouvidorias e preservação da identidade de quem faz denúncias.',
+      'Estabelece direitos dos usuários de serviços públicos, atuação das Ouvidorias e preservação da identidade de quem faz denúncias (Art. 10, § 7º).',
     url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm',
   },
   {
     id: 'anpd-poder-publico',
-    title: 'Guia Orientativo: Tratamento de Dados Pessoais pelo Poder Público',
+    title: 'Guia Orientativo: Tratamento de Dados Pessoais pelo Poder Público e Enunciados',
     shortTag: 'Guia ANPD',
     organ: 'Autoridade Nacional de Proteção de Dados (ANPD)',
     summary:
-      'Orientações práticas sobre como conciliar a transparência da LAI com a proteção de dados da LGPD em órgãos públicos.',
+      'Orientações oficiais sobre como conciliar a transparência da LAI com a proteção de dados da LGPD e o tratamento de dados de crianças e adolescentes (Enunciado nº 1/2023).',
     url: 'https://www.gov.br/anpd/pt-br/documentos-e-publicacoes',
   },
   {
@@ -72,12 +72,21 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     url: 'https://cartilha.cert.br/',
   },
   {
-    id: 'portais-pe',
-    title: 'Portal da Transparência e Ouvidoria Geral de Pernambuco',
-    shortTag: 'Canais Oficiais PE',
+    id: 'portal-transparencia-pe',
+    title: 'Portal da Transparência de Pernambuco',
+    shortTag: 'Transparência PE',
     organ: 'SCGE-PE (Secretaria da Controladoria-Geral do Estado)',
     summary:
-      'Canais oficiais para consultar gastos públicos, obras e contratos do Estado (transparência ativa) ou registrar pedidos de LAI e denúncias.',
+      'Canal oficial para consultar gastos públicos, obras, contratos, convênios e servidores do Poder Executivo Estadual (transparência ativa).',
     url: 'https://www.transparencia.pe.gov.br/',
+  },
+  {
+    id: 'ouvidoria-pe',
+    title: 'Ouvidoria-Geral do Estado de Pernambuco (e-SIC / LAI)',
+    shortTag: 'Ouvidoria PE',
+    organ: 'SCGE-PE / Ouvidoria-Geral (Disque 162)',
+    summary:
+      'Canal oficial para registrar pedidos de acesso à informação (LAI), denúncias com sigilo de identidade, reclamações e elogios sobre serviços públicos de PE.',
+    url: 'https://www.ouvidoria.pe.gov.br/',
   },
 ];

@@ -174,7 +174,7 @@ export function serializeStateForExport(state: GameState): string {
     {
       exportedAt: new Date().toISOString(),
       platform: 'Pernambuco Protege',
-      note: 'Backup local gerado no navegador (LGPD — Art. 18, V). Nenhum dado foi enviado a servidores.',
+      note: 'Cópia local gerada no navegador em formato interoperável (inspirado na LGPD — Art. 18, II e V). Nenhum dado foi enviado a servidores.',
       data: state,
     },
     null,
