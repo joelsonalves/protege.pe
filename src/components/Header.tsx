@@ -7,6 +7,7 @@ interface HeaderProps {
   progress: DerivedProgress;
   attentionCount: number;
   onNavigate: (view: RouteView) => void;
+  onChangeRole: (role: Role) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -15,6 +16,7 @@ export const Header: React.FC<HeaderProps> = ({
   progress,
   attentionCount,
   onNavigate,
+  onChangeRole,
 }) => {
   return (
     <header className="site-header no-print">
@@ -71,9 +73,15 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         <div className="header-status">
-          <span className="role-chip" title="Papel selecionado">
-            {activeRole === 'cidadao' ? '🙋 Cidadão(ã)' : '🏛️ Servidor(a) PE'}
-          </span>
+          <select
+            className="role-select"
+            aria-label="Escolher seu papel na plataforma"
+            value={activeRole}
+            onChange={(e) => onChangeRole(e.target.value as Role)}
+          >
+            <option value="cidadao">🙋 Sou Cidadão(ã)</option>
+            <option value="servidor">🏛️ Sou Servidor(a) de PE</option>
+          </select>
           <span className="xp-pill" title={`Nível ${progress.level.level}: ${progress.level.title}`}>
             ⭐ {progress.totalXp} XP
           </span>

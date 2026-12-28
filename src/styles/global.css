@@ -174,17 +174,29 @@ button {
   font-weight: 800;
 }
 
-.role-chip {
+.role-chip,
+.role-select {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   background: var(--pe-blue-light);
   color: var(--pe-blue-dark);
   border: 2px solid #bdd9f7;
-  padding: 0.3rem 0.85rem;
+  padding: 0.32rem 0.85rem;
   border-radius: var(--radius-pill);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 800;
+}
+
+.role-select {
+  cursor: pointer;
+  padding-right: 1rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.role-select:hover {
+  border-color: var(--pe-blue);
+  background: #d7ebff;
 }
 
 .notice-banner {

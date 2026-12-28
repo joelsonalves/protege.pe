@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { DerivedProgress, GameState, Mission, RegionId, Role } from '../types/game';
+import React, { useEffect, useMemo, useState } from 'react';
+import { DerivedProgress, GameState, Mission, RegionId } from '../types/game';
 import { REGIONS } from '../data/regions';
 import { SceneArtwork } from './SceneArtwork';
 
@@ -7,7 +7,6 @@ interface PernambucoMapProps {
   state: GameState;
   missions: Mission[];
   progress: DerivedProgress;
-  onChangeRole: (role: Role) => void;
   onToggleSharedMode: (enabled: boolean) => void;
   onStartMission: (missionId: string) => void;
   onOpenSources: () => void;
@@ -26,7 +25,6 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
   state,
   missions,
   progress,
-  onChangeRole,
   onToggleSharedMode,
   onStartMission,
   onOpenSources,
@@ -35,6 +33,10 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'todo' | 'done'>('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [state.activeRole]);
 
   const roleMissions = useMemo(
     () => missions.filter((m) => m.role === state.activeRole),
@@ -69,11 +71,6 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
     setVisibleCount(PAGE_SIZE);
   };
 
-  const handleRoleSwitch = (role: Role) => {
-    onChangeRole(role);
-    setVisibleCount(PAGE_SIZE);
-  };
-
   const handleRandomMission = () => {
     const pool = filteredMissions.filter((m) => !state.missionProgress[m.id]);
     const list = pool.length > 0 ? pool : filteredMissions;
@@ -81,15 +78,6 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
     const picked = list[Math.floor(Math.random() * list.length)];
     onStartMission(picked.id);
   };
-
-  const cidadaoTotal = useMemo(
-    () => missions.filter((m) => m.role === 'cidadao').length,
-    [missions]
-  );
-  const servidorTotal = useMemo(
-    () => missions.filter((m) => m.role === 'servidor').length,
-    [missions]
-  );
 
   return (
     <div className="container">
@@ -108,25 +96,6 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
               Só a resposta 100% certa soma pontos (+40 XP). Respostas parciais ou erradas tiram
               pontos (-10, -20 ou -40 XP), conforme o risco.
             </p>
-
-            <div className="role-switcher" role="group" aria-label="Escolha seu papel na aventura">
-              <button
-                type="button"
-                className={`role-btn ${state.activeRole === 'cidadao' ? 'active' : ''}`}
-                aria-pressed={state.activeRole === 'cidadao'}
-                onClick={() => handleRoleSwitch('cidadao')}
-              >
-                🙋 Sou Cidadão(ã) ({cidadaoTotal})
-              </button>
-              <button
-                type="button"
-                className={`role-btn ${state.activeRole === 'servidor' ? 'active' : ''}`}
-                aria-pressed={state.activeRole === 'servidor'}
-                onClick={() => handleRoleSwitch('servidor')}
-              >
-                🏛️ Sou Servidor(a) de PE ({servidorTotal})
-              </button>
-            </div>
 
             <div>
               <label className="shared-toggle">

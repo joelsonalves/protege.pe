@@ -119,6 +119,12 @@ export const App: React.FC = () => {
         progress={progress}
         attentionCount={state.attentionTopics.length}
         onNavigate={navigate}
+        onChangeRole={(role) => {
+          dispatch({ type: 'SET_ROLE', role });
+          if (route.name === 'mission') {
+            navigate({ name: 'map' });
+          }
+        }}
       />
 
       {storageNotice && (
@@ -142,7 +148,6 @@ export const App: React.FC = () => {
             state={state}
             missions={MISSIONS}
             progress={progress}
-            onChangeRole={(role) => dispatch({ type: 'SET_ROLE', role })}
             onToggleSharedMode={(enabled) => dispatch({ type: 'SET_SHARED_DEVICE_MODE', enabled })}
             onStartMission={(missionId) => navigate({ name: 'mission', missionId })}
             onOpenSources={() => navigate({ name: 'glossary' })}
