@@ -42,6 +42,16 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     legalReference: 'LGPD — Art. 14; Enunciado CD/ANPD nº 1/2023',
   },
   {
+    id: 'eca-digital',
+    term: 'ECA Digital (Lei nº 15.211/2025)',
+    category: 'LGPD',
+    shortDefinition:
+      'Estatuto Digital da Criança e do Adolescente (em vigor desde 17/03/2026). Vale para redes sociais, apps, jogos e portais direcionados ou de acesso provável por menores de 18 anos, exigindo verificação confiável de idade, privacidade máxima por padrão e supervisão parental.',
+    practicalTip:
+      'Proíbe caixas de recompensa por sorte (loot boxes) em jogos para menores, veda publicidade por perfilamento comercial de crianças e adolescentes e monetização de adultização, com fiscalização da ANPD.',
+    legalReference: 'Lei Federal nº 15.211/2025 (ECA Digital) e ECA (Lei nº 8.069/1990)',
+  },
+  {
     id: 'lgpd-incidente',
     term: 'Incidente de Segurança e Vazamento de Dados',
     category: 'LGPD',

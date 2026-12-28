@@ -54,10 +54,19 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm',
   },
   {
+    id: 'eca-digital',
+    title: 'ECA Digital — Proteção de Crianças e Adolescentes em Ambientes Digitais (Lei nº 15.211/2025)',
+    shortTag: 'ECA Digital',
+    organ: 'Presidência da República / Planalto',
+    summary:
+      'Em vigor desde março de 2026, exige verificação confiável de idade, privacidade por padrão, supervisão parental, proíbe loot boxes e perfilamento comercial de crianças e adolescentes, com fiscalização da ANPD.',
+    url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm',
+  },
+  {
     id: 'anpd-poder-publico',
     title: 'Guia Orientativo: Tratamento de Dados Pessoais pelo Poder Público e Enunciados',
     shortTag: 'Guia ANPD',
-    organ: 'Autoridade Nacional de Proteção de Dados (ANPD)',
+    organ: 'Agência Nacional de Proteção de Dados (ANPD)',
     summary:
       'Orientações oficiais sobre como conciliar a transparência da LAI com a proteção de dados da LGPD e o tratamento de dados de crianças e adolescentes (Enunciado nº 1/2023).',
     url: 'https://www.gov.br/anpd/pt-br/documentos-e-publicacoes',

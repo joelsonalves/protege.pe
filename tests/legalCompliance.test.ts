@@ -26,6 +26,7 @@ describe('Perícia Jurídica Automatizada — Conformidade LGPD, LAI e Seguranç
       'lai-federal',
       'lai-pe',
       'lei-usuario-servicos',
+      'eca-digital',
       'anpd-poder-publico',
       'cartilha-certbr',
       'portal-transparencia-pe',
@@ -139,6 +140,9 @@ describe('Perícia Jurídica Automatizada — Conformidade LGPD, LAI e Seguranç
   it('valida conformidade jurídica do Guia de Bolso e do Jogo Mesa Limpa', () => {
     const criancas = GLOSSARY_ENTRIES.find((g) => g.id === 'lgpd-criancas');
     expect(criancas?.legalReference).toContain('Enunciado CD/ANPD nº 1/2023');
+
+    const ecaDigital = GLOSSARY_ENTRIES.find((g) => g.id === 'eca-digital');
+    expect(ecaDigital?.legalReference).toContain('15.211/2025');
 
     const tarjamento = GLOSSARY_ENTRIES.find((g) => g.id === 'lai-tarjamento');
     expect(tarjamento?.shortDefinition).toContain('meios razoáveis');
