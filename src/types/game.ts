@@ -4,7 +4,7 @@ export type RegionId = 'capital' | 'agreste' | 'sertao' | 'estadual';
 
 export type SceneFormat = 'dialogue' | 'document' | 'message';
 
-export type ChoiceQuality = 'ideal' | 'partial' | 'risky';
+export type ChoiceQuality = 'ideal' | 'partial' | 'risky' | 'critical';
 
 export type RouteView =
   | { name: 'map' }

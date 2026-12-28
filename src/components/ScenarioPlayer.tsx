@@ -45,7 +45,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
     if (selectedChoice) return;
     setSelectedChoice(choice);
     setEarnedXp((prev) => prev + choice.xp);
-    if (choice.quality === 'risky') {
+    if (choice.quality !== 'ideal') {
       setRiskyTopics((prev) =>
         prev.includes(choice.glossaryTopicId) ? prev : [...prev, choice.glossaryTopicId]
       );
@@ -266,11 +266,13 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
             <div className={`feedback-box ${selectedChoice.quality}`} role="status" aria-live="polite">
               <div style={{ fontWeight: 800, marginBottom: '0.35rem', fontSize: '1.02rem' }}>
                 {selectedChoice.quality === 'ideal' &&
-                  `🎉 Excelente escolha! (${formatXpDelta(selectedChoice.xp)})`}
+                  `🎉 100% Correto! (${formatXpDelta(selectedChoice.xp)})`}
                 {selectedChoice.quality === 'partial' &&
-                  `⚠️ Proteção incompleta (${formatXpDelta(selectedChoice.xp)})`}
+                  `⚠️ Parcialmente correto — risco leve (${formatXpDelta(selectedChoice.xp)})`}
                 {selectedChoice.quality === 'risky' &&
-                  `🚨 Resposta de risco — você perdeu pontos! (${formatXpDelta(selectedChoice.xp)})`}
+                  `🚨 Incorreto — risco moderado (${formatXpDelta(selectedChoice.xp)})`}
+                {selectedChoice.quality === 'critical' &&
+                  `⛔ Incorreto — risco alto! (${formatXpDelta(selectedChoice.xp)})`}
               </div>
               <p style={{ margin: 0 }}>{selectedChoice.consequence}</p>
 

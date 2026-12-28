@@ -951,6 +951,11 @@ button {
   background: var(--status-risky-bg);
 }
 
+.choice-btn.selected-critical {
+  border-color: #7f1d1d;
+  background: #fecaca;
+}
+
 /* Feedback Box */
 .feedback-box {
   margin-top: 1.25rem;
@@ -975,6 +980,12 @@ button {
   background: var(--status-risky-bg);
   border-color: #fca5a5;
   color: #7f1d1d;
+}
+
+.feedback-box.critical {
+  background: #fecaca;
+  border-color: #ef4444;
+  color: #450a0a;
 }
 
 .legal-drawer {

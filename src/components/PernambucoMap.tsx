@@ -104,8 +104,9 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
               Viaje por Pernambuco e vire craque em Privacidade e Transparência!
             </h1>
             <p className="hero-desc">
-              Aprenda LGPD, LAI e segurança digital de um jeito leve e divertido. Cada desafio é
-              único, com 4 opções embaralhadas e pontuação real (acertos somam XP, erros descontam).
+              Aprenda LGPD, LAI, ECA Digital e segurança de um jeito leve e divertido. Só respostas
+              100% corretas somam pontos (+40 XP); respostas parciais ou erradas descontam conforme
+              o risco (-10, -20 ou -40 XP).
             </p>
 
             <div className="role-switcher" role="group" aria-label="Escolha seu papel na aventura">

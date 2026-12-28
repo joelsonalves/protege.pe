@@ -56,7 +56,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'c',
             label: 'Basta o adolescente prometer verbalmente que só vai usar a rede por 1 hora.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Conversar em família é ótimo, mas o ECA Digital também garante ferramentas técnicas de controle parental e contas vinculadas.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) — Ferramentas de supervisão parental.',
@@ -65,8 +65,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'd',
             label: 'Empresto minha conta de adulto para o meu filho de 13 anos usar livremente.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Usar conta de adulto desativa todas as proteções infantis por padrão e expõe o adolescente a conteúdos e contatos impróprios.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) e ECA — Proteção integral.',
@@ -106,8 +106,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Deixo meu cartão de crédito salvo no jogo para a criança comprar quantas caixas quiser.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Além de ser prática vedada a menores, deixar cartão salvo sem senha/aprovação parental gera gastos altos e exposição financeira.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) e Boas Práticas de Controle Parental.',
@@ -117,7 +117,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Bloqueio compras no celular, mas sem saber que loot boxes já são proibidas por lei.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Bloquear compras no aparelho é uma boa proteção, mas vale saber que o ECA Digital proíbe a própria oferta de loot boxes para menores em qualquer celular, console ou computador.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) — Abrangência multidispositivo.',
@@ -157,8 +157,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Nenhuma ferramenta: a responsabilidade é exclusivamente dos pais, sem dever das plataformas.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'O ECA Digital estabelece responsabilidade compartilhada entre família, Estado, sociedade e empresas de tecnologia.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) e CF/88, Art. 227.',
@@ -168,7 +168,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Apenas aviso de classificação indicativa na entrada, sem controles de tempo ou contatos.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'A classificação indicativa ajuda, mas o ECA Digital exige ferramentas práticas e acessíveis de supervisão parental (tempo de tela, bloqueio e gestão de contatos).',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025).',
@@ -230,7 +230,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'c',
             label: 'Ocultar apenas o telefone por padrão, deixando localização e mensagens abertas.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Proteger só o telefone é insuficiente: o ECA Digital exige configuração mais protetiva por padrão (perfil fechado, sem geolocalização pública e com restrição de contatos).',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) — Safety by Default.',
@@ -239,8 +239,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'd',
             label: 'Publicação automática de nome completo, escola e telefone na biografia.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Exposição gravíssima de dados pessoais de menores de idade!',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) e LGPD, Art. 14.',
@@ -280,8 +280,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Sim, porque aplicativos gratuitos estrangeiros não precisam cumprir leis brasileiras.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'O ECA Digital alcança também plataformas sediadas no exterior que atendam usuários no Brasil!',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) — Alcance territorial.',
@@ -291,7 +291,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'É proibido apenas para crianças até 12 anos, mas liberado para adolescentes.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Atenção: embora na LGPD o consentimento parental específico foque em crianças (menores de 12 anos), no ECA Digital a proibição ao perfilamento comercial protege crianças e adolescentes (menores de 18 anos).',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025).',
@@ -331,8 +331,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Compartilhar o link do conteúdo criminoso em grupos para todo mundo denunciar.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Jamais compartilhe ou baixe conteúdo de exploração infantil! Denuncie direto na plataforma, Polícia ou Disque 100.',
             legalBasis: 'ECA (Lei nº 8.069/1990) e ECA Digital (Lei nº 15.211/2025).',
@@ -342,7 +342,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Apenas silenciar o perfil sem usar o canal oficial de denúncia.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Silenciar tira da sua tela, mas denunciar aciona a remoção e protege outras crianças e adolescentes.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025).',
@@ -403,8 +403,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Aprovar e pedir que os estudantes criem contas declarando ter mais de 18 anos.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Incentivar fraude etária burla as proteções legais do ECA Digital e expõe os estudantes!',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) — Verificação de idade.',
@@ -414,7 +414,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Adotar a plataforma sem ler os termos, apenas desativando o som dos anúncios.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Tirar o som não impede a coleta comportamental nem o direcionamento publicitário vedado em lei.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025).',
@@ -454,8 +454,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Disponibilizar recursos de acessibilidade e controle parental para os responsáveis.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Acessibilidade e supervisão parental são justamente incentivadas e exigidas pela lei!',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025).',
@@ -465,7 +465,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Exigir compras opcionais sem controle parental (mesmo sem sorteio aleatório).',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Compras sem controle parental são um risco real que exige supervisão, mas a proibição absoluta do ECA Digital em jogos recai especificamente sobre caixas de recompensa por sorte (loot boxes) e coleta abusiva.',
             legalBasis: 'LGPD, Art. 6º, III e ECA Digital (Lei nº 15.211/2025).',
@@ -505,8 +505,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'A lei proíbe qualquer jovem menor de 18 anos de usar a internet para estudar.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Falso! O ECA Digital promove o acesso seguro e adequado à idade, protegendo direitos no ambiente digital.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025).',
@@ -516,7 +516,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Apenas o Conselho Tutelar pode orientar famílias sobre celulares e redes.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'A escola, a família, o Estado e toda a sociedade compartilham o papel educativo de proteção digital.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025) e ECA.',
@@ -577,8 +577,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Instalar rastreadores de anúncios comerciais no portal para gerar receita extra.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Além de inadequado para um portal público, o perfilamento comercial de menores é vedado pelo ECA Digital.',
             legalBasis: 'ECA Digital (Lei nº 15.211/2025).',
@@ -588,7 +588,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Escrever termos de uso apenas em linguagem jurídica complexa sem explicação simples.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Tanto a LGPD (Art. 14, § 6º) quanto o ECA Digital exigem informações claras e adequadas à compreensão do público infantojuvenil e de seus responsáveis.',
             legalBasis: 'LGPD, Art. 14, § 6º e ECA Digital (Lei nº 15.211/2025).',
@@ -628,8 +628,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'Publicar nome completo, escola e bairro de menores em situação de vulnerabilidade.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Jamais identifique menores em situação de vulnerabilidade ou acolhimento em redes públicas!',
             legalBasis: 'ECA, Art. 17 e LGPD, Art. 14.',
@@ -639,7 +639,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Postar fotos de adolescentes sem checar autorização e desativar comentários.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Fechar comentários ajuda, mas não dispensa autorização nem avaliação cuidadosa do melhor interesse.',
             legalBasis: 'LGPD, Art. 14 e ECA Digital.',
@@ -679,8 +679,8 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
           {
             id: 'c',
             label: 'O servidor deve investigar sozinho criando perfil falso na rede social.',
-            quality: 'risky',
-            xp: -20,
+            quality: 'critical',
+            xp: -40,
             consequence:
               'Investigação criminal cabe à Polícia e ao Ministério Público — o servidor deve preservar o sigilo e encaminhar oficialmente.',
             legalBasis: 'ECA e Lei nº 13.460/2017.',
@@ -690,7 +690,7 @@ export const ECA_DIGITAL_MISSIONS: Mission[] = [
             id: 'd',
             label: 'Comunicar apenas à chefia imediata sem acionar Polícia, MP ou Conselho Tutelar.',
             quality: 'partial',
-            xp: 10,
+            xp: -10,
             consequence:
               'Avisar a chefia ajuda internamente, mas casos de violência contra crianças exigem encaminhamento imediato e prioritário às autoridades competentes (Polícia, MP e Conselho Tutelar).',
             legalBasis: 'CF/88, Art. 227, ECA Arts. 13 e 245, e ECA Digital (Lei nº 15.211/2025).',

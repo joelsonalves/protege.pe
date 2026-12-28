@@ -111,9 +111,18 @@ describe('Perícia Jurídica Automatizada — Conformidade LGPD, LAI e Seguranç
         expect(scene.choices.length, `Menos de 4 opções em ${scene.id}`).toBeGreaterThanOrEqual(4);
 
         const idealChoices = scene.choices.filter((c) => c.quality === 'ideal');
+        const partialChoices = scene.choices.filter((c) => c.quality === 'partial');
         const riskyChoices = scene.choices.filter((c) => c.quality === 'risky');
+        const criticalChoices = scene.choices.filter((c) => c.quality === 'critical');
+
         expect(idealChoices.length, `Cena ${scene.id} deve ter exatamente 1 opção ideal`).toBe(1);
-        expect(riskyChoices.length, `Cena ${scene.id} deve ter ao menos 1 opção de risco`).toBeGreaterThanOrEqual(1);
+        expect(partialChoices.length, `Cena ${scene.id} deve ter 1 opção parcial`).toBe(1);
+        expect(riskyChoices.length, `Cena ${scene.id} deve ter 1 opção de risco moderado`).toBe(1);
+        expect(criticalChoices.length, `Cena ${scene.id} deve ter 1 opção de risco alto`).toBe(1);
+
+        // Apenas a opção 100% correta (ideal) pode ter pontuação positiva
+        const positiveChoices = scene.choices.filter((c) => c.xp > 0);
+        expect(positiveChoices.length, `Cena ${scene.id} só pode ter 1 opção positiva`).toBe(1);
 
         for (const choice of scene.choices) {
           expect(choice.legalBasis.trim().length, `Base legal vazia em ${scene.id}/${choice.id}`).toBeGreaterThan(10);
@@ -121,10 +130,13 @@ describe('Perícia Jurídica Automatizada — Conformidade LGPD, LAI e Seguranç
           expect(glossaryIds.has(choice.glossaryTopicId), `Termo inexistente no glossário em ${scene.id}`).toBe(true);
 
           if (choice.quality === 'ideal') {
-            expect(choice.xp).toBeGreaterThan(0);
-          }
-          if (choice.quality === 'risky') {
-            expect(choice.xp, `Opção de risco sem pontuação negativa em ${scene.id}/${choice.id}`).toBeLessThan(0);
+            expect(choice.xp).toBe(40);
+          } else if (choice.quality === 'partial') {
+            expect(choice.xp).toBe(-10);
+          } else if (choice.quality === 'risky') {
+            expect(choice.xp).toBe(-20);
+          } else if (choice.quality === 'critical') {
+            expect(choice.xp).toBe(-40);
           }
         }
 
