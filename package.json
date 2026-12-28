@@ -9,6 +9,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:pericia": "vitest run tests/legalCompliance.test.ts",
     "test:watch": "vitest"
   },
   "dependencies": {

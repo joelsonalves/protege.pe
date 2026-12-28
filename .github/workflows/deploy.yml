@@ -31,8 +31,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit tests
+      - name: Run unit tests and automated legal compliance audit
         run: npm test
+
+      - name: Run dedicated LGPD/LAI legal audit gate
+        run: npm run test:pericia
 
       - name: Build static site
         run: npm run build
