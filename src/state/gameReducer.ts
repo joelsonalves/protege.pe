@@ -1,10 +1,5 @@
 import { DerivedProgress, GameState, LevelInfo, Mission, Role } from '../types/game';
 import { BADGES, LEVELS } from '../data/badges';
-import {
-  CLEAN_DESK_ITEMS,
-  CLEAN_DESK_PERFECT_BONUS,
-  CLEAN_DESK_XP_PER_ITEM,
-} from '../data/cleanDesk';
 import { INITIAL_STATE, sanitizePlayerName } from './storage';
 
 export type GameAction =
@@ -18,7 +13,6 @@ export type GameAction =
       maxXp: number;
       attentionTopicIds: string[];
     }
-  | { type: 'FIND_CLEAN_DESK_ITEM'; itemId: string; mistakesMade: number }
   | { type: 'REMOVE_ATTENTION_TOPIC'; topicId: string }
   | { type: 'HYDRATE_FROM_STORAGE'; state: GameState }
   | { type: 'RESET_ALL' };
@@ -59,22 +53,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
     }
 
-    case 'FIND_CLEAN_DESK_ITEM': {
-      const found = state.cleanDeskFoundIds.includes(action.itemId)
-        ? state.cleanDeskFoundIds
-        : [...state.cleanDeskFoundIds, action.itemId];
-
-      const completedAll = found.length === CLEAN_DESK_ITEMS.length;
-      const cleanDeskPerfect =
-        state.cleanDeskPerfect || (completedAll && action.mistakesMade === 0);
-
-      return {
-        ...state,
-        cleanDeskFoundIds: found,
-        cleanDeskPerfect,
-      };
-    }
-
     case 'REMOVE_ATTENTION_TOPIC':
       return {
         ...state,
@@ -111,8 +89,8 @@ export function getLevelForXp(xp: number): LevelInfo {
  * Replaying missions never double-counts XP.
  */
 export function deriveProgress(state: GameState, missions: Mission[]): DerivedProgress {
-  let missionXp = 0;
-  let maxMissionXp = 0;
+  let totalXp = 0;
+  let maxPossibleXp = 0;
   let completedMissionCount = 0;
   let hasPerfectMission = false;
   const completedByRole: Record<Role, number> = { cidadao: 0, servidor: 0 };
@@ -120,10 +98,10 @@ export function deriveProgress(state: GameState, missions: Mission[]): DerivedPr
 
   for (const mission of missions) {
     const missionMax = mission.scenes.length * 40;
-    maxMissionXp += missionMax;
+    maxPossibleXp += missionMax;
     const outcome = state.missionProgress[mission.id];
     if (outcome) {
-      missionXp += Math.min(outcome.bestXp, missionMax);
+      totalXp += Math.min(outcome.bestXp, missionMax);
       completedMissionCount += 1;
       completedByRole[mission.role] += 1;
       if (outcome.perfect) {
@@ -135,19 +113,6 @@ export function deriveProgress(state: GameState, missions: Mission[]): DerivedPr
     }
   }
 
-  const cleanDeskXp =
-    state.cleanDeskFoundIds.length * CLEAN_DESK_XP_PER_ITEM +
-    (state.cleanDeskPerfect ? CLEAN_DESK_PERFECT_BONUS : 0);
-
-  if (state.cleanDeskFoundIds.length === CLEAN_DESK_ITEMS.length) {
-    competenciesSet.add('Política de Mesa Limpa e Tela Bloqueada');
-  }
-
-  const maxCleanDeskXp =
-    CLEAN_DESK_ITEMS.length * CLEAN_DESK_XP_PER_ITEM + CLEAN_DESK_PERFECT_BONUS;
-
-  const totalXp = missionXp + cleanDeskXp;
-  const maxPossibleXp = maxMissionXp + maxCleanDeskXp;
   const level = getLevelForXp(totalXp);
 
   const progressPercentInLevel =
@@ -171,7 +136,7 @@ export function deriveProgress(state: GameState, missions: Mission[]): DerivedPr
     'selo-marco-zero': regionDone('capital'),
     'forca-do-agreste': regionDone('agreste'),
     'escudo-do-sertao': regionDone('sertao'),
-    'olho-de-lince': state.cleanDeskFoundIds.length >= 4,
+    'explorador-pe': completedMissionCount >= 5,
     'nota-dez': hasPerfectMission,
     'visao-completa': completedByRole.cidadao >= 1 && completedByRole.servidor >= 1,
     'guardiao-de-pe': totalXp >= 600,

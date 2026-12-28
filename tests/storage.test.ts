@@ -22,7 +22,7 @@ describe('storage persistence and privacy hardening', () => {
       ...INITIAL_STATE,
       playerName: 'Joelson',
       activeRole: 'servidor' as const,
-      cleanDeskFoundIds: ['postit-senha'],
+      attentionTopics: ['seg-phishing'],
     };
 
     const saveRes = saveStateToStorage(sample);
@@ -32,7 +32,7 @@ describe('storage persistence and privacy hardening', () => {
     expect(loaded.storageAvailable).toBe(true);
     expect(loaded.state.playerName).toBe('Joelson');
     expect(loaded.state.activeRole).toBe('servidor');
-    expect(loaded.state.cleanDeskFoundIds).toEqual(['postit-senha']);
+    expect(loaded.state.attentionTopics).toEqual(['seg-phishing']);
   });
 
   it('recovers safely from corrupted JSON in localStorage', () => {
@@ -50,7 +50,6 @@ describe('storage persistence and privacy hardening', () => {
         'unknown-mission': { bestXp: 999, maxXp: 120, perfect: true },
         'capital-cidadao-expresso': { bestXp: 999, maxXp: 120, perfect: true },
       },
-      cleanDeskFoundIds: ['postit-senha', 'fake-item'],
       attentionTopics: ['seg-phishing', 'fake-topic'],
     };
 
@@ -60,7 +59,6 @@ describe('storage persistence and privacy hardening', () => {
     expect(clean.playerName).not.toContain('<');
     expect(Object.keys(clean.missionProgress)).toEqual(['capital-cidadao-expresso']);
     expect(clean.missionProgress['capital-cidadao-expresso'].bestXp).toBe(120);
-    expect(clean.cleanDeskFoundIds).toEqual(['postit-senha']);
     expect(clean.attentionTopics).toEqual(['seg-phishing']);
   });
 

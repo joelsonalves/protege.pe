@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { DerivedProgress, GameState, Mission, RegionId, Role } from '../types/game';
 import { REGIONS } from '../data/regions';
-import { CLEAN_DESK_ITEMS } from '../data/cleanDesk';
 import { SceneArtwork } from './SceneArtwork';
 
 interface PernambucoMapProps {
@@ -11,7 +10,6 @@ interface PernambucoMapProps {
   onChangeRole: (role: Role) => void;
   onToggleSharedMode: (enabled: boolean) => void;
   onStartMission: (missionId: string) => void;
-  onOpenCleanDesk: () => void;
   onOpenSources: () => void;
 }
 
@@ -31,7 +29,6 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
   onChangeRole,
   onToggleSharedMode,
   onStartMission,
-  onOpenCleanDesk,
   onOpenSources,
 }) => {
   const [selectedRegion, setSelectedRegion] = useState<RegionId | 'all'>('all');
@@ -166,7 +163,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
             </div>
             <div className="hero-stats-mini">
               <div className="hero-stat-tile">
-                Concluídas
+                Concluídos
                 <strong>
                   {progress.completedMissionCount}/{progress.totalMissionCount}
                 </strong>
@@ -176,10 +173,8 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                 <strong>{progress.unlockedBadgeIds.length}/8</strong>
               </div>
               <div className="hero-stat-tile">
-                Mesa Limpa
-                <strong>
-                  {state.cleanDeskFoundIds.length}/{CLEAN_DESK_ITEMS.length}
-                </strong>
+                Nível Atual
+                <strong>Nível {progress.level.level}</strong>
               </div>
             </div>
           </div>
@@ -388,32 +383,10 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
               className="btn btn-secondary"
               onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
             >
-              Mostrar mais missões ({displayedMissions.length} de {filteredMissions.length}) ↓
+              Mostrar mais desafios ({displayedMissions.length} de {filteredMissions.length}) ↓
             </button>
           </div>
         )}
-      </section>
-
-      {/* Mini-Jogo Interativo Mesa Limpa */}
-      <section className="lab-spotlight" aria-labelledby="lab-desk-heading">
-        <div style={{ maxWidth: '660px' }}>
-          <span className="tag tag-perfect" style={{ marginBottom: '0.45rem' }}>
-            🔍 Desafio Visual • Para Cidadãos e Servidores
-          </span>
-          <h2 id="lab-desk-heading" className="section-title" style={{ marginTop: '0.2rem' }}>
-            Jogo Dinâmico da Mesa Limpa: vistorie órgãos de Pernambuco!
-          </h2>
-          <p className="section-subtitle">
-            Cada rodada sorteia um órgão diferente de PE com 4 descuidos reais + 2 itens seguros.
-            Jogue quantas rodadas quiser e colecione todos os {CLEAN_DESK_ITEMS.length} tipos de
-            risco!
-          </p>
-        </div>
-        <div>
-          <button type="button" className="btn btn-accent" onClick={onOpenCleanDesk}>
-            🔄 Jogar Mesa Limpa ({state.cleanDeskFoundIds.length}/{CLEAN_DESK_ITEMS.length} riscos) →
-          </button>
-        </div>
       </section>
     </div>
   );

@@ -38,9 +38,9 @@ export const BADGES: BadgeDefinition[] = [
     regionColor: '#b85d19',
   },
   {
-    id: 'olho-de-lince',
-    title: 'Olho de Lince',
-    description: 'Completou uma vistoria no Jogo Dinâmico da Mesa Limpa (4+ riscos descobertos).',
+    id: 'explorador-pe',
+    title: 'Explorador de PE',
+    description: 'Concluiu 5 ou mais desafios educativos na plataforma.',
     icon: '🔍',
     regionColor: '#d99b00',
   },

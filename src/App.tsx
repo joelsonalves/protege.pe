@@ -11,7 +11,6 @@ import { deriveProgress, gameReducer } from './state/gameReducer';
 import { Header } from './components/Header';
 import { PernambucoMap } from './components/PernambucoMap';
 import { ScenarioPlayer } from './components/ScenarioPlayer';
-import { CleanDeskGame } from './components/CleanDeskGame';
 import { BadgesView } from './components/BadgesView';
 import { GlossaryView } from './components/GlossaryView';
 import { PrivacyPanel } from './components/PrivacyPanel';
@@ -20,8 +19,7 @@ const VALID_MISSION_IDS = new Set(MISSIONS.map((m) => m.id));
 
 function parseHashToRoute(hash: string): RouteView {
   const cleaned = hash.replace(/^#\/?/, '');
-  if (!cleaned || cleaned === 'mapa') return { name: 'map' };
-  if (cleaned === 'mesa-limpa') return { name: 'clean-desk' };
+  if (!cleaned || cleaned === 'desafios' || cleaned === 'mapa') return { name: 'map' };
   if (cleaned === 'conquistas') return { name: 'badges' };
   if (cleaned === 'privacidade') return { name: 'privacy' };
   if (cleaned.startsWith('guia')) {
@@ -40,11 +38,9 @@ function parseHashToRoute(hash: string): RouteView {
 function routeToHash(view: RouteView): string {
   switch (view.name) {
     case 'map':
-      return '#/mapa';
+      return '#/desafios';
     case 'mission':
       return `#/missao/${view.missionId}`;
-    case 'clean-desk':
-      return '#/mesa-limpa';
     case 'badges':
       return '#/conquistas';
     case 'glossary':
@@ -149,7 +145,6 @@ export const App: React.FC = () => {
             onChangeRole={(role) => dispatch({ type: 'SET_ROLE', role })}
             onToggleSharedMode={(enabled) => dispatch({ type: 'SET_SHARED_DEVICE_MODE', enabled })}
             onStartMission={(missionId) => navigate({ name: 'mission', missionId })}
-            onOpenCleanDesk={() => navigate({ name: 'clean-desk' })}
             onOpenSources={() => navigate({ name: 'glossary' })}
           />
         )}
@@ -159,19 +154,6 @@ export const App: React.FC = () => {
             key={activeMission.id}
             mission={activeMission}
             onComplete={(result) => dispatch({ type: 'COMPLETE_MISSION', ...result })}
-            onBackToMap={() => navigate({ name: 'map' })}
-            onOpenGlossaryTopic={(topicId) =>
-              navigate({ name: 'glossary', highlightTopicId: topicId })
-            }
-          />
-        )}
-
-        {route.name === 'clean-desk' && (
-          <CleanDeskGame
-            foundIds={state.cleanDeskFoundIds}
-            onFindItem={(itemId, mistakesMade) =>
-              dispatch({ type: 'FIND_CLEAN_DESK_ITEM', itemId, mistakesMade })
-            }
             onBackToMap={() => navigate({ name: 'map' })}
             onOpenGlossaryTopic={(topicId) =>
               navigate({ name: 'glossary', highlightTopicId: topicId })

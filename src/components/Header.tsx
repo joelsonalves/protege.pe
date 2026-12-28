@@ -45,14 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
             className={`nav-btn ${route.name === 'map' || route.name === 'mission' ? 'active' : ''}`}
             onClick={() => onNavigate({ name: 'map' })}
           >
-            Mapa de PE
-          </button>
-          <button
-            type="button"
-            className={`nav-btn ${route.name === 'clean-desk' ? 'active' : ''}`}
-            onClick={() => onNavigate({ name: 'clean-desk' })}
-          >
-            Mesa Limpa
+            Desafios
           </button>
           <button
             type="button"

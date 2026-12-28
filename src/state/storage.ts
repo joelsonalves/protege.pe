@@ -1,5 +1,4 @@
 import { GameState, MissionOutcome } from '../types/game';
-import { CLEAN_DESK_ITEMS } from '../data/cleanDesk';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
 
 export const STORAGE_KEY = 'pe_protege_state_v1';
@@ -10,8 +9,6 @@ export const INITIAL_STATE: GameState = {
   activeRole: 'cidadao',
   sharedDeviceMode: false,
   missionProgress: {},
-  cleanDeskFoundIds: [],
-  cleanDeskPerfect: false,
   attentionTopics: [],
 };
 
@@ -21,7 +18,6 @@ export interface StorageLoadResult {
   notice?: string;
 }
 
-const VALID_CLEAN_DESK_IDS = new Set(CLEAN_DESK_ITEMS.map((item) => item.id));
 const VALID_GLOSSARY_IDS = new Set(GLOSSARY_ENTRIES.map((entry) => entry.id));
 
 export function sanitizePlayerName(name: unknown): string {
@@ -76,19 +72,6 @@ export function sanitizeGameState(
     }
   }
 
-  const cleanDeskFoundIds = Array.isArray(obj.cleanDeskFoundIds)
-    ? Array.from(
-        new Set(
-          obj.cleanDeskFoundIds.filter(
-            (id): id is string => typeof id === 'string' && VALID_CLEAN_DESK_IDS.has(id)
-          )
-        )
-      )
-    : [];
-
-  const cleanDeskPerfect =
-    Boolean(obj.cleanDeskPerfect) && cleanDeskFoundIds.length === CLEAN_DESK_ITEMS.length;
-
   const attentionTopics = Array.isArray(obj.attentionTopics)
     ? Array.from(
         new Set(
@@ -105,8 +88,6 @@ export function sanitizeGameState(
     activeRole,
     sharedDeviceMode,
     missionProgress,
-    cleanDeskFoundIds,
-    cleanDeskPerfect,
     attentionTopics,
   };
 }

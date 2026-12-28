@@ -142,7 +142,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
     <div className="container player-wrapper">
       <div className="player-topbar">
         <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToMap}>
-          ← Voltar ao Mapa
+          ← Voltar aos Desafios
         </button>
         <span
           className="xp-pill"

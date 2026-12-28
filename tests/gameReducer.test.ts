@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { deriveProgress, gameReducer, getLevelForXp } from '../src/state/gameReducer';
 import { INITIAL_STATE } from '../src/state/storage';
 import { MISSIONS } from '../src/data/missions';
-import { CLEAN_DESK_ITEMS } from '../src/data/cleanDesk';
 import { GLOSSARY_ENTRIES } from '../src/data/glossary';
 import { getShuffledChoices } from '../src/utils/shuffleChoices';
 
@@ -51,7 +50,7 @@ describe('gameReducer and pedagogical quality guarantees', () => {
     expect(progress.unlockedBadgeIds).toContain('nota-dez');
   });
 
-  it('unlocks regional, multi-role, clean-desk, and 600 XP badges deterministically', () => {
+  it('unlocks regional, multi-role, explorer, and 600 XP badges deterministically', () => {
     let state = INITIAL_STATE;
 
     state = gameReducer(state, {
@@ -74,19 +73,6 @@ describe('gameReducer and pedagogical quality guarantees', () => {
     expect(progress.unlockedBadgeIds).toContain('visao-completa');
     expect(progress.level.level).toBe(2);
 
-    for (const item of CLEAN_DESK_ITEMS) {
-      state = gameReducer(state, {
-        type: 'FIND_CLEAN_DESK_ITEM',
-        itemId: item.id,
-        mistakesMade: 0,
-      });
-    }
-
-    progress = deriveProgress(state, MISSIONS);
-    expect(progress.unlockedBadgeIds).toContain('olho-de-lince');
-    expect(progress.totalXp).toBe(240 + 260);
-    expect(progress.level.level).toBe(3);
-
     for (const id of [
       'agreste-cidadao-feira',
       'agreste-servidor-upa',
@@ -102,8 +88,9 @@ describe('gameReducer and pedagogical quality guarantees', () => {
     }
 
     progress = deriveProgress(state, MISSIONS);
-    expect(progress.totalXp).toBe(860);
+    expect(progress.totalXp).toBe(600);
     expect(progress.unlockedBadgeIds).toContain('forca-do-agreste');
+    expect(progress.unlockedBadgeIds).toContain('explorador-pe');
     expect(progress.unlockedBadgeIds).toContain('guardiao-de-pe');
     expect(getLevelForXp(850).level).toBe(5);
   });
@@ -156,9 +143,5 @@ describe('gameReducer and pedagogical quality guarantees', () => {
     const avgIdealLen = idealLenSum / idealCount;
     const avgDistractorLen = distractorLenSum / distractorCount;
     expect(avgIdealLen).toBeLessThanOrEqual(avgDistractorLen * 1.15);
-
-    for (const item of CLEAN_DESK_ITEMS) {
-      expect(glossaryIds.has(item.glossaryTopicId)).toBe(true);
-    }
   });
 });

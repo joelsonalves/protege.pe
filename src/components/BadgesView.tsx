@@ -137,7 +137,7 @@ export const BadgesView: React.FC<BadgesViewProps> = ({
     <div className="container">
       <div className="player-topbar no-print">
         <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToMap}>
-          ← Voltar ao Mapa
+          ← Voltar aos Desafios
         </button>
       </div>
 
@@ -238,7 +238,7 @@ export const BadgesView: React.FC<BadgesViewProps> = ({
 
         {progress.completedMissionCount === 0 && (
           <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.6rem' }}>
-            Conclua pelo menos 1 missão no Mapa de Pernambuco para liberar o download do certificado.
+            Conclua pelo menos 1 desafio para liberar o download do certificado.
           </p>
         )}
 

@@ -43,7 +43,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
     <div className="container">
       <div className="player-topbar">
         <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToMap}>
-          ← Voltar ao Mapa
+          ← Voltar aos Desafios
         </button>
       </div>
 

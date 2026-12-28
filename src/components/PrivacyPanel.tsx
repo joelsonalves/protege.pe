@@ -44,7 +44,7 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({
     <div className="container" style={{ maxWidth: '860px' }}>
       <div className="player-topbar">
         <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToMap}>
-          ← Voltar ao Mapa
+          ← Voltar aos Desafios
         </button>
       </div>
 

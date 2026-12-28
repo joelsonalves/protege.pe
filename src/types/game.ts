@@ -9,7 +9,6 @@ export type ChoiceQuality = 'ideal' | 'partial' | 'risky';
 export type RouteView =
   | { name: 'map' }
   | { name: 'mission'; missionId: string }
-  | { name: 'clean-desk' }
   | { name: 'badges' }
   | { name: 'glossary'; highlightTopicId?: string }
   | { name: 'privacy' };
@@ -91,21 +90,6 @@ export interface Mission {
   scenes: Scene[];
 }
 
-export interface CleanDeskItem {
-  id: string;
-  title: string;
-  shortLabel: string;
-  riskDescription: string;
-  fixAction: string;
-  legalBasis: string;
-  glossaryTopicId: string;
-  /** Position in the 800x460 SVG viewport */
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
 export interface GlossaryEntry {
   id: string;
   term: string;
@@ -143,8 +127,6 @@ export interface GameState {
   activeRole: Role;
   sharedDeviceMode: boolean;
   missionProgress: Record<string, MissionOutcome>;
-  cleanDeskFoundIds: string[];
-  cleanDeskPerfect: boolean;
   attentionTopics: string[];
 }
 

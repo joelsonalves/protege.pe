@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { MISSIONS } from '../src/data/missions';
 import { GLOSSARY_ENTRIES } from '../src/data/glossary';
 import { OFFICIAL_SOURCES } from '../src/data/sources';
-import { CLEAN_DESK_ITEMS } from '../src/data/cleanDesk';
 import { getShuffledChoices } from '../src/utils/shuffleChoices';
 import indexHtmlRaw from '../index.html?raw';
 import appTsxRaw from '../src/App.tsx?raw';
@@ -137,7 +136,7 @@ describe('Perícia Jurídica Automatizada — Conformidade LGPD, LAI e Seguranç
     expect(idealPositions.size).toBe(4);
   });
 
-  it('valida conformidade jurídica do Guia de Bolso e do Jogo Mesa Limpa', () => {
+  it('valida conformidade jurídica do Guia de Bolso', () => {
     const criancas = GLOSSARY_ENTRIES.find((g) => g.id === 'lgpd-criancas');
     expect(criancas?.legalReference).toContain('Enunciado CD/ANPD nº 1/2023');
 
@@ -150,12 +149,6 @@ describe('Perícia Jurídica Automatizada — Conformidade LGPD, LAI e Seguranç
 
     const ouvidoria = GLOSSARY_ENTRIES.find((g) => g.id === 'ouvidoria-sigilo');
     expect(ouvidoria?.legalReference).toContain('Art. 10, § 7º');
-
-    const pendrive = CLEAN_DESK_ITEMS.find((i) => i.id === 'pendrive-achado');
-    expect(pendrive?.legalBasis).toContain('Art. 46');
-
-    const lixo = CLEAN_DESK_ITEMS.find((i) => i.id === 'lixo-comum');
-    expect(lixo?.legalBasis).toContain('8.159/1991');
   });
 
   it('garante avisos legais obrigatórios e política de privacidade (CSP, rodapé e certificado)', () => {
