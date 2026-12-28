@@ -152,7 +152,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
               : undefined
           }
         >
-          Desafio {sceneIndex + 1} de {mission.scenes.length} • Saldo: {earnedXp} XP
+          Pergunta {sceneIndex + 1} de {mission.scenes.length} • Pontos: {earnedXp} XP
         </span>
       </div>
 

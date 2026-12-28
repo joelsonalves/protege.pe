@@ -50,14 +50,13 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({
 
       <section className="panel-card" style={{ marginBottom: '1.25rem' }}>
         <h1 className="section-title" style={{ marginBottom: '0.4rem' }}>
-          Minha Privacidade (LGPD na Prática)
+          Sua Privacidade em Primeiro Lugar
         </h1>
         <p className="section-subtitle" style={{ marginBottom: '1rem' }}>
-          Esta plataforma aplica <strong>Privacy by Design</strong> (LGPD, Art. 46, § 2º): não
-          envia nem armazena seus dados em servidores, não usa banco de dados, cookies de
-          rastreamento nem Google Analytics, e adota política restritiva de segurança (
-          <code>Content-Security-Policy</code> com <code>connect-src 'none'</code>) para impedir
-          conexões de dados a serviços externos.
+          Este site foi feito pensando na sua privacidade (LGPD, Art. 46, § 2º): seus dados{' '}
+          <strong>nunca saem do seu navegador</strong>. Não enviamos nada para servidores, não
+          usamos cookies de rastreamento nem ferramentas de análise, e bloqueamos conexões externas
+          de dados (política técnica de segurança <code>connect-src 'none'</code>).
         </p>
 
         <div
@@ -140,12 +139,12 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({
 
       <section className="panel-card">
         <h2 className="section-title" style={{ fontSize: '1.1rem', marginBottom: '0.35rem' }}>
-          Transparência Total: Dados Salvos Atualmente
+          Veja tudo o que está salvo agora
         </h2>
         <p className="section-subtitle" style={{ marginBottom: '0.85rem' }}>
           {state.sharedDeviceMode || !storageAvailable
-            ? 'Abaixo está exatamente o objeto JSON mantido apenas na memória desta aba — nada está gravado no localStorage (Direito de Acesso — LGPD, Art. 18, II):'
-            : 'Abaixo está exatamente o objeto JSON armazenado no seu navegador (Direito de Acesso — LGPD, Art. 18, II):'}
+            ? 'Abaixo estão exatamente os dados mantidos só enquanto esta aba estiver aberta — nada fica gravado no computador (Direito de Acesso — LGPD, Art. 18, II):'
+            : 'Abaixo estão exatamente os dados salvos no seu navegador (Direito de Acesso — LGPD, Art. 18, II):'}
         </p>
         <pre className="json-viewer" aria-label="Visualizador JSON dos dados locais">
           {JSON.stringify(state, null, 2)}

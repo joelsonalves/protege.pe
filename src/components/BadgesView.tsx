@@ -193,13 +193,13 @@ export const BadgesView: React.FC<BadgesViewProps> = ({
       {/* Competency Portfolio & Local SVG Certificate */}
       <section className="panel-card" aria-labelledby="cert-heading">
         <h2 id="cert-heading" className="section-title" style={{ marginBottom: '0.35rem' }}>
-          Portfólio de Competências & Certificado Simbólico
+          Seu Certificado Simbólico de Participação
         </h2>
         <p className="section-subtitle" style={{ marginBottom: '1rem' }}>
-          Gere um certificado educativo simbólico e autodeclaratório 100% no seu navegador (sem
-          enviar seu nome para nenhum servidor e sem validade como certificação oficial ou
-          comprovação de carga horária), acompanhado das competências praticadas e de um checklist
-          prático para o seu dia a dia em Pernambuco.
+          Baixe um certificado educativo feito direto no seu navegador, sem enviar seu nome para
+          nenhum lugar. Ele reúne o que você praticou e um guia rápido para o dia a dia (lembre-se:
+          é apenas simbólico, sem validade como certificação oficial ou comprovação de carga
+          horária).
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-end' }}>

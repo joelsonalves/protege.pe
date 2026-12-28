@@ -98,15 +98,15 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
         <div className="hero-grid">
           <div>
             <span className="hero-eyebrow">
-              🛡️ {missions.length} Missões 100% Únicas ({missions.length * 3} desafios) • Salvo só no seu navegador
+              🛡️ {roleMissions.length} missões para jogar agora ({roleMissions.length * 3} perguntas) • Tudo fica salvo só no seu navegador
             </span>
             <h1 id="hero-heading" className="hero-title">
-              Viaje por Pernambuco e vire craque em Privacidade e Transparência!
+              Viaje por Pernambuco e aprenda a proteger seus dados!
             </h1>
             <p className="hero-desc">
-              Aprenda LGPD, LAI, ECA Digital e segurança de um jeito leve e divertido. Só respostas
-              100% corretas somam pontos (+40 XP); respostas parciais ou erradas descontam conforme
-              o risco (-10, -20 ou -40 XP).
+              Descubra seus direitos na LGPD, na LAI e no ECA Digital de um jeito leve e divertido.
+              Só a resposta 100% certa soma pontos (+40 XP). Respostas parciais ou erradas tiram
+              pontos (-10, -20 ou -40 XP), conforme o risco.
             </p>
 
             <div className="role-switcher" role="group" aria-label="Escolha seu papel na aventura">
@@ -136,7 +136,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                   onChange={(e) => onToggleSharedMode(e.target.checked)}
                 />
                 <span>
-                  Estou em um computador compartilhado (não salvar meu progresso neste navegador)
+                  Estou usando um computador compartilhado (não salvar meu progresso aqui)
                 </span>
               </label>
             </div>
@@ -187,18 +187,18 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
         <div className="section-header">
           <div>
             <h2 id="map-heading" className="section-title">
-              Escolha seu destino em Pernambuco
+              Escolha uma missão em Pernambuco
             </h2>
             <p className="section-subtitle">
-              Mostrando{' '}
+              Você está vendo{' '}
               <strong>
                 {filteredMissions.length} de {roleMissions.length} missões
               </strong>{' '}
-              na trilha de{' '}
+              da trilha de{' '}
               <strong>
                 {state.activeRole === 'cidadao' ? 'Cidadão Pernambucano' : 'Servidor Público de PE'}
               </strong>
-              .
+              . Cada missão tem 3 perguntas práticas.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -353,7 +353,7 @@ export const PernambucoMap: React.FC<PernambucoMapProps> = ({
                     <span
                       style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}
                     >
-                      {mission.scenes.length} desafios práticos
+                      {mission.scenes.length} perguntas práticas
                     </span>
                     <button
                       type="button"
