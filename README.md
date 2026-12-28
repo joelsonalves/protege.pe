@@ -31,13 +31,22 @@ npm test
 npm run build
 ```
 
-## Como publicar no GitHub Pages
+## Fluxo de Branches e Deploy no GitHub Pages
 
-O projeto já inclui `base: './'` no [vite.config.ts](vite.config.ts), roteamento via hash (`#/mapa`) e workflow pronto em [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+O repositório segue a estrutura de **3 branches**:
+- **`dev`**: desenvolvimento contínuo (executa testes, Perícia Jurídica e build no CI);
+- **`homolog`**: homologação e revisão antes de produção (executa testes, Perícia Jurídica e build no CI);
+- **`main`**: produção — dispara automaticamente o deploy no **GitHub Pages** via [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
 
-1. Crie um repositório no GitHub e envie o código para a branch `main`.
+Para publicar inicialmente no GitHub:
+
+1. Crie o repositório no GitHub e adicione o remoto:
+   ```bash
+   git remote add origin https://github.com/SEU_USUARIO/SEU_REPO.git
+   git push -u origin main homolog dev
+   ```
 2. No GitHub, acesse **Settings → Pages → Build and deployment → Source** e selecione **GitHub Actions**.
-3. A cada push na branch `main`, o site será testado, compilado e publicado automaticamente.
+3. Promova alterações sempre no fluxo `dev` → `homolog` → `main`.
 
 ## Documentação EGM
 

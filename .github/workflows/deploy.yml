@@ -1,8 +1,14 @@
-name: Deploy Pernambuco Protege to GitHub Pages
+name: CI (dev/homolog/main) & Deploy GitHub Pages (main)
 
 on:
   push:
     branches:
+      - dev
+      - homolog
+      - main
+  pull_request:
+    branches:
+      - homolog
       - main
   workflow_dispatch:
 
@@ -34,21 +40,24 @@ jobs:
       - name: Run unit tests and automated legal compliance audit
         run: npm test
 
-      - name: Run dedicated LGPD/LAI legal audit gate
+      - name: Run dedicated LGPD/LAI/ECA Digital legal audit gate
         run: npm run test:pericia
 
       - name: Build static site
         run: npm run build
 
-      - name: Setup GitHub Pages
+      - name: Setup GitHub Pages (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload Pages artifact (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
