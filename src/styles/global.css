@@ -1227,8 +1227,53 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
   align-items: center;
+}
+
+.glossary-main-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.alpha-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.alpha-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.45rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pe-blue-dark);
+  font-weight: 800;
+  font-size: 0.82rem;
+  transition: all 0.14s ease;
+}
+
+.alpha-btn:hover:not(:disabled) {
+  background: var(--pe-blue-light);
+  border-color: #bdd9f7;
+}
+
+.alpha-btn.active {
+  background: var(--pe-blue);
+  color: #ffffff;
+}
+
+.alpha-btn:disabled {
+  color: #b8c4d4;
+  cursor: default;
 }
 
 .search-input {

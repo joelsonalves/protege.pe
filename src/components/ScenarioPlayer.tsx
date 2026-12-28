@@ -284,7 +284,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({
                   className="btn btn-secondary btn-sm"
                   onClick={() => onOpenGlossaryTopic(selectedChoice.glossaryTopicId)}
                 >
-                  Abrir explicação simples + fontes no Guia de Bolso →
+                  Abrir explicação simples no Glossário →
                 </button>
               </details>
 

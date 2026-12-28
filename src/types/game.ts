@@ -10,7 +10,7 @@ export type RouteView =
   | { name: 'map' }
   | { name: 'mission'; missionId: string }
   | { name: 'badges' }
-  | { name: 'glossary'; highlightTopicId?: string }
+  | { name: 'glossary'; highlightTopicId?: string; initialTab?: 'terms' | 'sources' }
   | { name: 'privacy' };
 
 export interface RegionInfo {
@@ -93,7 +93,7 @@ export interface Mission {
 export interface GlossaryEntry {
   id: string;
   term: string;
-  category: 'LGPD' | 'LAI' | 'Segurança' | 'Pernambuco';
+  category: 'LGPD' | 'LAI' | 'ECA Digital' | 'Segurança' | 'Pernambuco';
   shortDefinition: string;
   practicalTip: string;
   legalReference?: string;

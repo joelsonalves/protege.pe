@@ -22,9 +22,12 @@ function parseHashToRoute(hash: string): RouteView {
   if (!cleaned || cleaned === 'desafios' || cleaned === 'mapa') return { name: 'map' };
   if (cleaned === 'conquistas') return { name: 'badges' };
   if (cleaned === 'privacidade') return { name: 'privacy' };
-  if (cleaned.startsWith('guia')) {
+  if (cleaned === 'fontes') {
+    return { name: 'glossary', initialTab: 'sources' };
+  }
+  if (cleaned.startsWith('glossario') || cleaned.startsWith('guia')) {
     const [, topicId] = cleaned.split('/');
-    return { name: 'glossary', highlightTopicId: topicId || undefined };
+    return { name: 'glossary', highlightTopicId: topicId || undefined, initialTab: 'terms' };
   }
   if (cleaned.startsWith('missao/')) {
     const missionId = cleaned.slice('missao/'.length);
@@ -44,7 +47,8 @@ function routeToHash(view: RouteView): string {
     case 'badges':
       return '#/conquistas';
     case 'glossary':
-      return view.highlightTopicId ? `#/guia/${view.highlightTopicId}` : '#/guia';
+      if (view.initialTab === 'sources') return '#/fontes';
+      return view.highlightTopicId ? `#/glossario/${view.highlightTopicId}` : '#/glossario';
     case 'privacy':
       return '#/privacidade';
   }
@@ -150,7 +154,7 @@ export const App: React.FC = () => {
             progress={progress}
             onToggleSharedMode={(enabled) => dispatch({ type: 'SET_SHARED_DEVICE_MODE', enabled })}
             onStartMission={(missionId) => navigate({ name: 'mission', missionId })}
-            onOpenSources={() => navigate({ name: 'glossary' })}
+            onOpenSources={() => navigate({ name: 'glossary', initialTab: 'sources' })}
           />
         )}
 
@@ -179,6 +183,7 @@ export const App: React.FC = () => {
           <GlossaryView
             attentionTopics={state.attentionTopics}
             highlightTopicId={route.highlightTopicId}
+            initialTab={route.initialTab}
             onDismissAttention={(topicId) =>
               dispatch({ type: 'REMOVE_ATTENTION_TOPIC', topicId })
             }
@@ -210,7 +215,7 @@ export const App: React.FC = () => {
               type="button"
               className="btn btn-secondary btn-sm"
               style={{ marginLeft: '0.4rem' }}
-              onClick={() => navigate({ name: 'glossary' })}
+              onClick={() => navigate({ name: 'glossary', initialTab: 'sources' })}
             >
               📚 Fontes Consultadas
             </button>

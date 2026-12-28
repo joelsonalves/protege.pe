@@ -52,8 +52,8 @@ export const Header: React.FC<HeaderProps> = ({
       active: route.name === 'badges',
     },
     {
-      label: `Guia de Bolso${attentionCount > 0 ? ` (${attentionCount})` : ''}`,
-      view: { name: 'glossary' },
+      label: `Glossário${attentionCount > 0 ? ` (${attentionCount})` : ''}`,
+      view: { name: 'glossary', initialTab: 'terms' },
       active: route.name === 'glossary',
     },
     {

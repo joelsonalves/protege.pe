@@ -148,7 +148,17 @@ describe('Perícia Jurídica Automatizada — Conformidade LGPD, LAI e Seguranç
     expect(idealPositions.size).toBe(4);
   });
 
-  it('valida conformidade jurídica do Guia de Bolso', () => {
+  it('valida conformidade jurídica e cobertura do Glossário A–Z', () => {
+    expect(GLOSSARY_ENTRIES.length).toBeGreaterThanOrEqual(35);
+    expect(new Set(GLOSSARY_ENTRIES.map((g) => g.id)).size).toBe(GLOSSARY_ENTRIES.length);
+
+    const categories = new Set(GLOSSARY_ENTRIES.map((g) => g.category));
+    expect(categories.has('LGPD')).toBe(true);
+    expect(categories.has('LAI')).toBe(true);
+    expect(categories.has('ECA Digital')).toBe(true);
+    expect(categories.has('Segurança')).toBe(true);
+    expect(categories.has('Pernambuco')).toBe(true);
+
     const criancas = GLOSSARY_ENTRIES.find((g) => g.id === 'lgpd-criancas');
     expect(criancas?.legalReference).toContain('Enunciado CD/ANPD nº 1/2023');
 
